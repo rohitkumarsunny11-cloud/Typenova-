@@ -1,0 +1,6 @@
+{
+  "name": "TypeNova",
+  "description": "Cross-platform typing mastery and arcade gaming platform featuring speed tests, word-only drills, playable typing arcade games, structured learning academy, code typing, and printable practice certificates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

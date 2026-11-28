@@ -1,0 +1,182 @@
+[
+  {
+    "id": "proj_01_calculator",
+    "order": 1,
+    "title": "CLI Calculator",
+    "difficulty": "Beginner",
+    "summary": "Build a clean four-operation calculator function with zero-division protection.",
+    "requirements": [
+      "Support +, -, *, / operators in a reusable calculate(a, b, op) function",
+      "Return a clear message if dividing by zero",
+      "Print formatted output for sample operations"
+    ],
+    "hints": [
+      "Use if/elif/else to branch on op",
+      "Check if b == 0 before performing a / b"
+    ],
+    "starterCode": "def calculate(a, b, op):\n    # Handle +, -, *, /\n    pass\n\nprint(calculate(12, 4, \"/\"))",
+    "typingCode": "def calculate(a, b, op):\n    if op == \"+\":\n        return a + b\n    elif op == \"-\":\n        return a - b\n    elif op == \"*\":\n        return a * b\n    elif op == \"/\":\n        return \"Zero error\" if b == 0 else a / b\n    return \"Unknown op\"\n\nprint(calculate(12, 4, \"/\"))\nprint(calculate(10, 0, \"/\"))",
+    "expectedOutput": "3.0\nZero error",
+    "explanation": "Uses a clean multi-branch dispatcher function with explicit zero-division safety so invalid division never crashes the program."
+  },
+  {
+    "id": "proj_02_guessing_game",
+    "order": 2,
+    "title": "Number Guessing Game",
+    "difficulty": "Beginner",
+    "summary": "Check player guesses against a target number inside a bounded loop.",
+    "requirements": [
+      "Track number of attempts used",
+      "Print 'Too low', 'Too high', or 'Correct!'",
+      "Stop immediately using break when the secret is found"
+    ],
+    "hints": [
+      "Iterate over a list of guesses or input() in interactive CLI",
+      "Use break once guess == secret"
+    ],
+    "starterCode": "secret = 7\nguesses = [4, 9, 7]\n# Loop through guesses and give feedback\n",
+    "typingCode": "secret = 7\nguesses = [4, 9, 7]\nfor attempt, g in enumerate(guesses, 1):\n    if g < secret:\n        print(f\"#{attempt}: Too low\")\n    elif g > secret:\n        print(f\"#{attempt}: Too high\")\n    else:\n        print(f\"#{attempt}: Correct!\")\n        break",
+    "expectedOutput": "#1: Too low\n#2: Too high\n#3: Correct!",
+    "explanation": "enumerate(..., 1) tracks human-readable attempt numbers while if/elif/else + break drives the game loop."
+  },
+  {
+    "id": "proj_03_student_marks",
+    "order": 3,
+    "title": "Student Marks Manager",
+    "difficulty": "Beginner",
+    "summary": "Store student marks in a dictionary and compute average, top scorer, and pass count.",
+    "requirements": [
+      "Store names mapped to integer marks",
+      "Compute class average and highest-scoring student",
+      "Count how many students scored 50 or above"
+    ],
+    "hints": [
+      "Use marks.values() for sums and max(marks, key=marks.get) for top student",
+      "Use sum(1 for m in marks.values() if m >= 50)"
+    ],
+    "starterCode": "marks = {\"Asha\": 88, \"Dev\": 42, \"Riya\": 95}\n# Compute average and topper\n",
+    "typingCode": "marks = {\"Asha\": 88, \"Dev\": 42, \"Riya\": 95}\navg = sum(marks.values()) / len(marks)\ntopper = max(marks, key=marks.get)\npassed = sum(1 for m in marks.values() if m >= 50)\nprint(f\"Avg: {avg:.1f}, Top: {topper}, Passed: {passed}\")",
+    "expectedOutput": "Avg: 75.0, Top: Riya, Passed: 2",
+    "explanation": "Combines dictionaries, generator expressions, and max(..., key=marks.get) for fast gradebook summaries."
+  },
+  {
+    "id": "proj_04_todo_list",
+    "order": 4,
+    "title": "To-do List Manager",
+    "difficulty": "Beginner",
+    "summary": "Create a task manager supporting adding, completing, and listing tasks.",
+    "requirements": [
+      "Store tasks as dictionaries with title and done flag",
+      "Implement add_task() and mark_done()",
+      "Display clean [x] / [ ] checklist rows"
+    ],
+    "hints": [
+      "Keep a list of dicts: {\"title\": ..., \"done\": False}",
+      "Use enumerate(tasks) to reference items by index"
+    ],
+    "starterCode": "tasks = []\ndef add_task(title):\n    pass\n",
+    "typingCode": "tasks = []\ndef add_task(title):\n    tasks.append({\"title\": title, \"done\": False})\n\ndef mark_done(index):\n    if 0 <= index < len(tasks):\n        tasks[index][\"done\"] = True\n\nadd_task(\"Practice Python\")\nadd_task(\"Solve 2 Quizzes\")\nmark_done(0)\nfor t in tasks:\n    box = \"x\" if t[\"done\"] else \" \"\n    print(f\"[{box}] {t['title']}\")",
+    "expectedOutput": "[x] Practice Python\n[ ] Solve 2 Quizzes",
+    "explanation": "Uses structured task records inside a list and safely guards index bounds before toggling completion status."
+  },
+  {
+    "id": "proj_05_expense_tracker",
+    "order": 5,
+    "title": "Expense Tracker",
+    "difficulty": "Intermediate",
+    "summary": "Log expenses by category and compute per-category totals and grand total.",
+    "requirements": [
+      "Record (category, amount) entries",
+      "Aggregate spending per category in a summary dict",
+      "Print total spend and category breakdown"
+    ],
+    "hints": [
+      "Use totals.get(cat, 0) + amt to accumulate safely",
+      "Sum all values for total spend"
+    ],
+    "starterCode": "expenses = [(\"Food\", 120), (\"Books\", 300), (\"Food\", 80)]\n# Summarize totals\n",
+    "typingCode": "expenses = [(\"Food\", 120), (\"Books\", 300), (\"Food\", 80)]\ntotals = {}\nfor cat, amt in expenses:\n    totals[cat] = totals.get(cat, 0) + amt\n\nprint(\"By category:\", totals)\nprint(\"Grand total:\", sum(totals.values()))",
+    "expectedOutput": "By category: {'Food': 200, 'Books': 300}\nGrand total: 500",
+    "explanation": "Tuple unpacking with dict.get(key, 0) aggregates category spend cleanly without KeyError."
+  },
+  {
+    "id": "proj_06_contact_book",
+    "order": 6,
+    "title": "Contact Book",
+    "difficulty": "Intermediate",
+    "summary": "Build a searchable phonebook supporting add, lookup, and delete operations.",
+    "requirements": [
+      "Store normalized contact names mapped to phone numbers",
+      "Perform case-insensitive prefix search",
+      "Handle missing contacts gracefully"
+    ],
+    "hints": [
+      "Use .lower() when comparing names",
+      "Return matching key-value pairs with a dict comprehension"
+    ],
+    "starterCode": "contacts = {}\ndef add_contact(name, phone):\n    pass\n",
+    "typingCode": "contacts = {}\ndef add_contact(name, phone):\n    contacts[name.strip()] = phone\n\ndef find_contact(query):\n    q = query.lower()\n    return {k: v for k, v in contacts.items() if q in k.lower()}\n\nadd_contact(\"Ananya\", \"98100-1122\")\nadd_contact(\"Arjun\", \"98220-4455\")\nprint(find_contact(\"an\"))",
+    "expectedOutput": "{'Ananya': '98100-1122'}",
+    "explanation": "Demonstrates string normalization with strip()/lower() and dictionary comprehension search."
+  },
+  {
+    "id": "proj_07_quiz_app",
+    "order": 7,
+    "title": "Quiz Application",
+    "difficulty": "Intermediate",
+    "summary": "Create a scored quiz runner evaluating user answers against a question bank.",
+    "requirements": [
+      "Represent each question with prompt and expected answer",
+      "Compare normalized answers and increment score",
+      "Print final score and percentage accuracy"
+    ],
+    "hints": [
+      "Zip questions and user answers together",
+      "Use .strip().lower() to make text matching resilient"
+    ],
+    "starterCode": "bank = [(\"Keyword for function?\", \"def\"), (\"2 ** 3?\", \"8\")]\n# Evaluate sample answers\n",
+    "typingCode": "bank = [(\"Keyword for function?\", \"def\"), (\"2 ** 3?\", \"8\")]\nanswers = [\"def\", \"8\"]\nscore = 0\nfor (q, ans), user_ans in zip(bank, answers):\n    if user_ans.strip().lower() == ans:\n        score += 1\npct = int((score / len(bank)) * 100)\nprint(f\"Score: {score}/{len(bank)} ({pct}%)\")",
+    "expectedOutput": "Score: 2/2 (100%)",
+    "explanation": "Pairs each question tuple with user input using zip() and computes normalized score and percentage."
+  },
+  {
+    "id": "proj_08_file_notes",
+    "order": 8,
+    "title": "File-based Notes Manager",
+    "difficulty": "Intermediate",
+    "summary": "Save timestamped notes to disk and read them back with exception safety.",
+    "requirements": [
+      "Use with open(..., 'a') to append new notes safely",
+      "Read lines back with FileNotFoundError protection",
+      "Strip trailing newline characters when printing"
+    ],
+    "hints": [
+      "Wrap file reading in try/except FileNotFoundError",
+      "Return [line.strip() for line in f]"
+    ],
+    "starterCode": "def save_note(path, text):\n    pass\n\ndef load_notes(path):\n    pass\n",
+    "typingCode": "def save_note(path, text):\n    with open(path, \"a\") as f:\n        f.write(text + \"\\n\")\n\ndef load_notes(path):\n    try:\n        with open(path, \"r\") as f:\n            return [line.strip() for line in f]\n    except FileNotFoundError:\n        return []\n\nsave_note(\"study.txt\", \"Mastered Python files\")\nprint(load_notes(\"study.txt\"))",
+    "expectedOutput": "['Mastered Python files']",
+    "explanation": "Combines safe context-managed file I/O with exception handling and list comprehension cleanup."
+  },
+  {
+    "id": "proj_09_pandas_analysis",
+    "order": 9,
+    "title": "Basic Data Analysis with Pandas",
+    "difficulty": "Data Science",
+    "summary": "Clean a small student coding dataset, filter high accuracy rows, and summarize by track.",
+    "requirements": [
+      "Build a DataFrame with missing WPM handled via fillna()",
+      "Compute mean WPM grouped by track",
+      "Filter learners with accuracy >= 92%"
+    ],
+    "hints": [
+      "Impute missing WPM using df['wpm'].mean()",
+      "Use df.groupby('track')['wpm'].mean()"
+    ],
+    "starterCode": "import pandas as pd\ndf = pd.DataFrame({\n    \"track\": [\"Beginner\", \"Beginner\", \"DS\"],\n    \"wpm\": [48.0, None, 66.0],\n    \"acc\": [94, 89, 97]\n})\n",
+    "typingCode": "import pandas as pd\ndf = pd.DataFrame({\n    \"track\": [\"Beginner\", \"Beginner\", \"DS\"],\n    \"wpm\": [48.0, None, 66.0],\n    \"acc\": [94, 89, 97]\n})\ndf[\"wpm\"] = df[\"wpm\"].fillna(df[\"wpm\"].mean())\nhigh_acc = df[df[\"acc\"] >= 92]\nprint(\"Avg by track:\", df.groupby(\"track\")[\"wpm\"].mean().to_dict())\nprint(\"Clean count:\", len(high_acc))",
+    "expectedOutput": "Avg by track: {'Beginner': 52.5, 'DS': 66.0}\nClean count: 2",
+    "explanation": "End-to-end Pandas workflow: constructs a DataFrame, imputes missing WPM values, filters accurate sessions, and summarizes metrics per track."
+  }
+]

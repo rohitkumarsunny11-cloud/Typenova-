@@ -1,0 +1,1391 @@
+[
+  {
+    "id": "py_17_functions_parameters",
+    "order": 17,
+    "title": "Functions and parameters",
+    "track": "intermediate",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Define reusable functions with def",
+      "Pass positional, keyword, and default parameters"
+    ],
+    "whatItMeans": "A function is a named block of reusable code created with def. Parameters are input placeholders inside parentheses.",
+    "whyUsed": "Functions avoid copy-pasting logic, organize large programs into small testable units, and make debugging faster.",
+    "explanationEn": "Start with def name(params): and indent the body. Call the function by writing its name followed by arguments in parentheses.",
+    "explanationHi": "def keyword se function banta hai jise aap bar-bar call kar sakte ho. Parentheses ke andar parameters diye jate hain.",
+    "syntaxRules": [
+      "def function_name(param1, param2=\"default\"):",
+      "Indent all statements inside the function by 4 spaces",
+      "Default parameters must come after non-default parameters"
+    ],
+    "exampleCode": "def greet(name, role=\"Coder\"):\n    print(f\"Hello {name}, {role}!\")\n\ngreet(\"Aarav\")\ngreet(\"Maya\", \"Analyst\")",
+    "expectedOutput": "Hello Aarav, Coder!\nHello Maya, Analyst!",
+    "lineByLine": [
+      "Line 1: Defines greet with required param name and default role.",
+      "Line 2: Prints formatted greeting inside the indented block.",
+      "Line 4: Uses default role 'Coder'.",
+      "Line 5: Overrides role with 'Analyst'."
+    ],
+    "commonMistakes": [
+      "Missing the trailing colon : after def greet(...)",
+      "Defining a function but forgetting to call it with ()"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Simple Welcome Function",
+        "prompt": "Define and call a function taking one name parameter.",
+        "code": "def welcome(user):\n    print(\"Hi\", user)\n\nwelcome(\"Riya\")",
+        "expectedOutput": "Hi Riya"
+      },
+      {
+        "level": "Intermediate",
+        "title": "Default Parameter",
+        "prompt": "Use a default tax rate parameter when calculating totals.",
+        "code": "def show_price(amount, tax=0.1):\n    print(amount + amount * tax)\n\nshow_price(100)",
+        "expectedOutput": "110.0"
+      },
+      {
+        "level": "Advanced",
+        "title": "Keyword Arguments",
+        "prompt": "Call a multi-parameter function using explicit keyword names.",
+        "code": "def log_run(mode, wpm, acc=95):\n    print(f\"{mode}: {wpm} WPM ({acc}%)\")\n\nlog_run(wpm=64, mode=\"Python\")",
+        "expectedOutput": "Python: 64 WPM (95%)"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_17_q1",
+        "type": "output",
+        "question": "What is printed when this code runs?",
+        "codeSnippet": "def power(base, exp=2):\n    print(base ** exp)\n\npower(4)",
+        "options": ["4", "8", "16", "TypeError"],
+        "correctIndex": 2,
+        "explanation": "exp defaults to 2, so 4 ** 2 equals 16."
+      },
+      {
+        "id": "py_17_q2",
+        "type": "find_error",
+        "question": "Why does Python raise a SyntaxError here?",
+        "codeSnippet": "def calc(tax=5, price):\n    print(price + tax)",
+        "options": [
+          "price cannot be printed",
+          "Default parameter tax=5 appears before non-default price",
+          "def needs return",
+          "Parentheses cannot hold two parameters"
+        ],
+        "correctIndex": 1,
+        "explanation": "In Python, parameters with default values must follow non-default parameters."
+      },
+      {
+        "id": "py_17_q3",
+        "type": "concept",
+        "question": "Which keyword begins a function definition in Python?",
+        "codeSnippet": "",
+        "options": ["func", "function", "def", "define"],
+        "correctIndex": 2,
+        "explanation": "Python uses the def keyword to define a function."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_17_c1",
+        "type": "fill_blank",
+        "title": "Define Square Printer",
+        "prompt": "Complete the header so square(5) prints 25.",
+        "starterCode": "___ square(n):\n    print(n * n)\nsquare(5)",
+        "solutionCode": "def square(n):\n    print(n * n)\nsquare(5)",
+        "acceptedPatterns": ["def square(n):"],
+        "hint": "Use the def keyword followed by the function name and parameter.",
+        "expectedOutput": "25"
+      },
+      {
+        "id": "py_17_c2",
+        "type": "logic",
+        "title": "Greeting with Default",
+        "prompt": "Write a function hi(name=\"Pilot\") that prints \"Hi Pilot\" when called with no arguments.",
+        "starterCode": "# Define hi(name=\"Pilot\")\n",
+        "solutionCode": "def hi(name=\"Pilot\"):\n    print(\"Hi\", name)\nhi()",
+        "acceptedPatterns": ["def hi(name=", "print(", "hi()"],
+        "hint": "Give name a default value \"Pilot\" and call hi().",
+        "expectedOutput": "Hi Pilot"
+      }
+    ]
+  },
+  {
+    "id": "py_18_return_scope",
+    "order": 18,
+    "title": "Return values and scope",
+    "track": "intermediate",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Send computed values back using return",
+      "Distinguish local scope from global scope"
+    ],
+    "whatItMeans": "return exits a function and hands a value back to the caller. Scope controls where a variable can be read or modified.",
+    "whyUsed": "Returning values lets functions feed calculations into other expressions. Keeping variables local prevents accidental bugs across functions.",
+    "explanationEn": "Without return, a function returns None. Variables created inside a function are local and vanish when the function finishes.",
+    "explanationHi": "return function se value wapas bhejta hai. Function ke andar bane variables local hote hain aur bahar access nahi hote.",
+    "syntaxRules": [
+      "return value sends data back and stops the function immediately",
+      "A function can return multiple values as a tuple: return a, b",
+      "Local variables shadow global variables of the same name"
+    ],
+    "exampleCode": "bonus = 10\n\ndef net_score(points):\n    total = points + bonus\n    return total\n\nresult = net_score(40)\nprint(result)",
+    "expectedOutput": "50",
+    "lineByLine": [
+      "Line 1: bonus is a global variable.",
+      "Line 3: Defines net_score taking local parameter points.",
+      "Line 4: total is local to net_score.",
+      "Line 5: Sends total back to the caller.",
+      "Line 7-8: Stores 50 in result and prints it."
+    ],
+    "commonMistakes": [
+      "Using print() inside a function when you meant return (returns None)",
+      "Trying to assign to a global variable inside a function without global"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Return Sum",
+        "prompt": "Return the sum of two numbers and store it.",
+        "code": "def add(a, b):\n    return a + b\n\nans = add(12, 8)\nprint(ans)",
+        "expectedOutput": "20"
+      },
+      {
+        "level": "Intermediate",
+        "title": "Return Multiple Values",
+        "prompt": "Unpack min and max returned as a tuple.",
+        "code": "def bounds(nums):\n    return min(nums), max(nums)\n\nlo, hi = bounds([4, 9, 2])\nprint(lo, hi)",
+        "expectedOutput": "2 9"
+      },
+      {
+        "level": "Advanced",
+        "title": "Local vs Global Scope",
+        "prompt": "Observe that modifying a local copy leaves global x unchanged.",
+        "code": "x = 50\ndef test():\n    x = 12\n    return x\n\nprint(test(), x)",
+        "expectedOutput": "12 50"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_18_q1",
+        "type": "output",
+        "question": "What does print(f(3)) output?",
+        "codeSnippet": "def f(n):\n    x = n * 2\n\nprint(f(3))",
+        "options": ["6", "3", "None", "Error"],
+        "correctIndex": 2,
+        "explanation": "Because f has no return statement, Python implicitly returns None."
+      },
+      {
+        "id": "py_18_q2",
+        "type": "find_error",
+        "question": "What causes an UnboundLocalError or NameError here?",
+        "codeSnippet": "def make():\n    secret = 99\nmake()\nprint(secret)",
+        "options": [
+          "secret is local to make() and does not exist outside",
+          "99 must be a string",
+          "make() takes no arguments",
+          "print cannot read integers"
+        ],
+        "correctIndex": 0,
+        "explanation": "Variables assigned inside make() live in local scope and cannot be read globally."
+      },
+      {
+        "id": "py_18_q3",
+        "type": "concept",
+        "question": "What happens to statements written after return inside the same branch?",
+        "codeSnippet": "",
+        "options": [
+          "They run after printing",
+          "They are never executed",
+          "They run twice",
+          "They cause a syntax error"
+        ],
+        "correctIndex": 1,
+        "explanation": "return immediately exits the function, skipping subsequent lines in that branch."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_18_c1",
+        "type": "fill_blank",
+        "title": "Return Double Value",
+        "prompt": "Fix the function so res equals 14.",
+        "starterCode": "def double(x):\n    ___ x * 2\nres = double(7)\nprint(res)",
+        "solutionCode": "def double(x):\n    return x * 2\nres = double(7)\nprint(res)",
+        "acceptedPatterns": ["return x * 2"],
+        "hint": "Use return instead of assigning or printing.",
+        "expectedOutput": "14"
+      },
+      {
+        "id": "py_18_c2",
+        "type": "logic",
+        "title": "Area Function",
+        "prompt": "Write area(w, h) returning w * h and print area(5, 4).",
+        "starterCode": "def area(w, h):\n    \nprint(area(5, 4))",
+        "solutionCode": "def area(w, h):\n    return w * h\nprint(area(5, 4))",
+        "acceptedPatterns": ["def area(w, h):", "return w * h"],
+        "hint": "Compute w * h and send it back with return.",
+        "expectedOutput": "20"
+      }
+    ]
+  },
+  {
+    "id": "py_19_lambda_map_filter",
+    "order": 19,
+    "title": "Lambda, map and filter",
+    "track": "intermediate",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Create concise single-expression anonymous functions with lambda",
+      "Transform and select sequences using map() and filter()"
+    ],
+    "whatItMeans": "A lambda is a small nameless one-line function. map() transforms every item in an iterable, while filter() keeps only items matching a condition.",
+    "whyUsed": "Ideal for quick callbacks like custom sorting keys and functional data pipelines without writing full def blocks.",
+    "explanationEn": "Syntax is lambda args: expression. Both map(fn, seq) and filter(fn, seq) return lazy iterators, so wrap them in list(...) to view items.",
+    "explanationHi": "lambda ek chhota one-line function hota hai. map() har item ko badalta hai aur filter() sirf condition pass karne wale items rakhta hai.",
+    "syntaxRules": [
+      "lambda x: x * 2 has no return keyword",
+      "list(map(func, iterable)) applies func to each item",
+      "list(filter(pred, iterable)) keeps items where pred(item) is True"
+    ],
+    "exampleCode": "nums = [1, 2, 3, 4]\nsquared = list(map(lambda n: n * n, nums))\nevens = list(filter(lambda n: n % 2 == 0, nums))\nprint(squared)\nprint(evens)",
+    "expectedOutput": "[1, 4, 9, 16]\n[2, 4]",
+    "lineByLine": [
+      "Line 1: Source list of integers.",
+      "Line 2: Squares every number using map + lambda.",
+      "Line 3: Keeps only even numbers using filter + lambda.",
+      "Line 4-5: Prints both resulting lists."
+    ],
+    "commonMistakes": [
+      "Putting return inside a lambda (SyntaxError)",
+      "Printing map(...) directly instead of wrapping it with list(...)"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Basic Lambda",
+        "prompt": "Assign a lambda that adds 10 and call it.",
+        "code": "plus_ten = lambda x: x + 10\nprint(plus_ten(5))",
+        "expectedOutput": "15"
+      },
+      {
+        "level": "Intermediate",
+        "title": "Map Strings",
+        "prompt": "Convert words to uppercase using map and str.upper.",
+        "code": "words = [\"py\", \"code\"]\nupper_words = list(map(lambda w: w.upper(), words))\nprint(upper_words)",
+        "expectedOutput": "['PY', 'CODE']"
+      },
+      {
+        "level": "Advanced",
+        "title": "Chained Filter & Map",
+        "prompt": "Keep scores >= 50 and add a 5-point bonus.",
+        "code": "scores = [35, 50, 75]\npassed = list(map(lambda s: s + 5, filter(lambda s: s >= 50, scores)))\nprint(passed)",
+        "expectedOutput": "[55, 80]"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_19_q1",
+        "type": "output",
+        "question": "What does this snippet output?",
+        "codeSnippet": "nums = [2, 5, 8]\nout = list(filter(lambda x: x > 4, nums))\nprint(out)",
+        "options": ["[2]", "[5, 8]", "[True, True]", "[False, True, True]"],
+        "correctIndex": 1,
+        "explanation": "filter() retains elements for which the lambda returns True (5 and 8)."
+      },
+      {
+        "id": "py_19_q2",
+        "type": "find_error",
+        "question": "What is wrong with this lambda?",
+        "codeSnippet": "fn = lambda a, b: return a + b",
+        "options": [
+          "Lambdas cannot take 2 arguments",
+          "return is invalid inside a lambda expression",
+          "Commas are not allowed",
+          "fn is a reserved keyword"
+        ],
+        "correctIndex": 1,
+        "explanation": "A lambda automatically evaluates and returns its single expression without the return keyword."
+      },
+      {
+        "id": "py_19_q3",
+        "type": "concept",
+        "question": "What does map(lambda x: x + 1, [1, 2]) return directly in Python 3?",
+        "codeSnippet": "",
+        "options": [
+          "A list [2, 3]",
+          "A lazy map iterator object",
+          "A tuple (2, 3)",
+          "An integer"
+        ],
+        "correctIndex": 1,
+        "explanation": "Python 3 map() returns a lazy map object that can be passed to list()."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_19_c1",
+        "type": "fill_blank",
+        "title": "Filter Long Words",
+        "prompt": "Complete the filter expression to keep words with length > 3.",
+        "starterCode": "words = [\"hi\", \"nova\", \"code\"]\nlong_w = list(___(lambda w: len(w) > 3, words))\nprint(long_w)",
+        "solutionCode": "words = [\"hi\", \"nova\", \"code\"]\nlong_w = list(filter(lambda w: len(w) > 3, words))\nprint(long_w)",
+        "acceptedPatterns": ["filter(lambda w:"],
+        "hint": "Use Python's built-in filter function.",
+        "expectedOutput": "['nova', 'code']"
+      },
+      {
+        "id": "py_19_c2",
+        "type": "logic",
+        "title": "Cube with Map",
+        "prompt": "Use list(map(...)) with a lambda to cube [1, 2, 3].",
+        "starterCode": "nums = [1, 2, 3]\ncubes = ",
+        "solutionCode": "nums = [1, 2, 3]\ncubes = list(map(lambda x: x ** 3, nums))\nprint(cubes)",
+        "acceptedPatterns": ["map(", "lambda", "** 3"],
+        "hint": "Write list(map(lambda x: x ** 3, nums)).",
+        "expectedOutput": "[1, 8, 27]"
+      }
+    ]
+  },
+  {
+    "id": "py_20_recursion",
+    "order": 20,
+    "title": "Recursion",
+    "track": "intermediate",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Break a problem into smaller self-similar subproblems",
+      "Write a proper base case to prevent infinite recursion"
+    ],
+    "whatItMeans": "Recursion is when a function calls itself on a smaller input until reaching a stopping condition called the base case.",
+    "whyUsed": "Trees, nested JSON structures, factorials, and divide-and-conquer algorithms are naturally expressed cleanly with recursion.",
+    "explanationEn": "Every recursive function needs two parts: a base case that returns directly, and a recursive step that moves closer to the base case.",
+    "explanationHi": "Recursion me function khud ko chhote input ke sath call karta hai jab tak base case (rukne ki condition) na aa jaye.",
+    "syntaxRules": [
+      "Always check the base case first (e.g., if n <= 1: return 1)",
+      "Each recursive call must shrink or advance the argument",
+      "Too many calls without stopping raise RecursionError"
+    ],
+    "exampleCode": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))",
+    "expectedOutput": "120",
+    "lineByLine": [
+      "Line 1: Defines factorial(n).",
+      "Line 2-3: Base case stops recursion when n is 1 or less.",
+      "Line 4: Multiplies n by factorial(n - 1).",
+      "Line 6: Prints 5 * 4 * 3 * 2 * 1 = 120."
+    ],
+    "commonMistakes": [
+      "Forgetting the base case, causing RecursionError",
+      "Forgetting return on the recursive call: factorial(n - 1) instead of return n * factorial(n - 1)"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Recursive Countdown",
+        "prompt": "Print numbers from n down to 1 recursively.",
+        "code": "def countdown(n):\n    if n == 0:\n        return\n    print(n)\n    countdown(n - 1)\n\ncountdown(3)",
+        "expectedOutput": "3\n2\n1"
+      },
+      {
+        "level": "Intermediate",
+        "title": "Recursive Sum",
+        "prompt": "Compute 1 + 2 + ... + n with recursion.",
+        "code": "def sum_to(n):\n    if n <= 0:\n        return 0\n    return n + sum_to(n - 1)\n\nprint(sum_to(4))",
+        "expectedOutput": "10"
+      },
+      {
+        "level": "Advanced",
+        "title": "Fibonacci Number",
+        "prompt": "Return the nth Fibonacci term.",
+        "code": "def fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(6))",
+        "expectedOutput": "8"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_20_q1",
+        "type": "output",
+        "question": "What does sum_to(3) print?",
+        "codeSnippet": "def sum_to(n):\n    if n == 0:\n        return 0\n    return n + sum_to(n - 1)\nprint(sum_to(3))",
+        "options": ["3", "5", "6", "0"],
+        "correctIndex": 2,
+        "explanation": "3 + 2 + 1 + 0 = 6."
+      },
+      {
+        "id": "py_20_q2",
+        "type": "find_error",
+        "question": "Why will this recursive call crash?",
+        "codeSnippet": "def loop(n):\n    print(n)\n    loop(n - 1)\nloop(3)",
+        "options": [
+          "There is no base case to stop calling loop()",
+          "n - 1 is invalid syntax",
+          "print cannot run inside functions",
+          "loop is a built-in keyword"
+        ],
+        "correctIndex": 0,
+        "explanation": "Without an if base case, loop recurses infinitely until RecursionError."
+      },
+      {
+        "id": "py_20_q3",
+        "type": "concept",
+        "question": "What happens if a recursive step increases n instead of approaching the base case n == 0?",
+        "codeSnippet": "",
+        "options": [
+          "Python reverses automatically",
+          "It hits maximum recursion depth and raises RecursionError",
+          "It returns None immediately",
+          "It compiles faster"
+        ],
+        "correctIndex": 1,
+        "explanation": "Moving away from the base case causes unbounded calls and RecursionError."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_20_c1",
+        "type": "fill_blank",
+        "title": "Base Case Guard",
+        "prompt": "Add the base case return value for factorial(0) or factorial(1).",
+        "starterCode": "def fact(n):\n    if n <= 1:\n        return ___\n    return n * fact(n - 1)",
+        "solutionCode": "def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)",
+        "acceptedPatterns": ["return 1"],
+        "hint": "0! and 1! both equal 1.",
+        "expectedOutput": "1"
+      },
+      {
+        "id": "py_20_c2",
+        "type": "logic",
+        "title": "Recursive Power",
+        "prompt": "Complete power(a, b) using recursion where base case b == 0 returns 1.",
+        "starterCode": "def power(a, b):\n    if b == 0:\n        return 1\n    return ",
+        "solutionCode": "def power(a, b):\n    if b == 0:\n        return 1\n    return a * power(a, b - 1)",
+        "acceptedPatterns": ["a * power(a, b - 1)"],
+        "hint": "a raised to b equals a * power(a, b - 1).",
+        "expectedOutput": "8 (for power(2, 3))"
+      }
+    ]
+  },
+  {
+    "id": "py_21_list_comprehensions",
+    "order": 21,
+    "title": "List comprehensions",
+    "track": "intermediate",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Build new lists cleanly in a single readable expression",
+      "Filter items inline inside a list comprehension"
+    ],
+    "whatItMeans": "A list comprehension generates a list in one bracketed expression combining a loop and an optional if condition.",
+    "whyUsed": "It replaces verbose for-loop + append() boilerplate with faster, idiomatic Python.",
+    "explanationEn": "Write [expression for item in iterable] or add if condition at the end: [expression for item in iterable if condition].",
+    "explanationHi": "List comprehension ek line me nayi list banata hai: [expression for item in list if condition].",
+    "syntaxRules": [
+      "[expr for var in iterable]",
+      "Filter clause goes at the end: [x for x in nums if x > 0]",
+      "Inline if-else goes before for: [\"E\" if x%2==0 else \"O\" for x in nums]"
+    ],
+    "exampleCode": "nums = [1, 2, 3, 4, 5]\neven_squares = [n * n for n in nums if n % 2 == 0]\nprint(even_squares)",
+    "expectedOutput": "[4, 16]",
+    "lineByLine": [
+      "Line 1: Input list from 1 to 5.",
+      "Line 2: Squares n only when n is even.",
+      "Line 3: Prints [4, 16]."
+    ],
+    "commonMistakes": [
+      "Confusing filter order (if after for) with ternary order (if/else before for)",
+      "Nesting too many loops in one comprehension making it hard to read"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Double Values",
+        "prompt": "Create a list of doubled numbers from range(1, 5).",
+        "code": "doubled = [x * 2 for x in range(1, 5)]\nprint(doubled)",
+        "expectedOutput": "[2, 4, 6, 8]"
+      },
+      {
+        "level": "Intermediate",
+        "title": "Filtered Comprehension",
+        "prompt": "Extract only uppercase names starting with 'A'.",
+        "code": "names = [\"Asha\", \"Ben\", \"Arjun\"]\na_names = [n.upper() for n in names if n.startswith(\"A\")]\nprint(a_names)",
+        "expectedOutput": "['ASHA', 'ARJUN']"
+      },
+      {
+        "level": "Advanced",
+        "title": "Dictionary Comprehension",
+        "prompt": "Map each word to its character length.",
+        "code": "words = [\"cat\", \"python\"]\nlengths = {w: len(w) for w in words}\nprint(lengths)",
+        "expectedOutput": "{'cat': 3, 'python': 6}"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_21_q1",
+        "type": "output",
+        "question": "What does this comprehension produce?",
+        "codeSnippet": "res = [x + 1 for x in [10, 20, 30] if x >= 20]\nprint(res)",
+        "options": ["[11, 21, 31]", "[21, 31]", "[20, 30]", "[10]"],
+        "correctIndex": 1,
+        "explanation": "Only 20 and 30 satisfy x >= 20, and adding 1 gives [21, 31]."
+      },
+      {
+        "id": "py_21_q2",
+        "type": "find_error",
+        "question": "Why does this comprehension cause a SyntaxError?",
+        "codeSnippet": "vals = [x if x > 0 for x in [-1, 2]]",
+        "options": [
+          "A filter if without else must come AFTER for x in [-1, 2]",
+          "x cannot be negative",
+          "Lists need curly braces",
+          "for loops cannot appear inside brackets"
+        ],
+        "correctIndex": 0,
+        "explanation": "Filtering if clauses go at the end; only if/else ternary expressions go before for."
+      },
+      {
+        "id": "py_21_q3",
+        "type": "concept",
+        "question": "Which comprehension builds a list of lengths for each string in items?",
+        "codeSnippet": "",
+        "options": [
+          "[len(s) for s in items]",
+          "{len(s) for s in items}",
+          "(len(s) in items)",
+          "for s in items: [len(s)]"
+        ],
+        "correctIndex": 0,
+        "explanation": "Square brackets [...] with expr for var in iterable create a list comprehension."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_21_c1",
+        "type": "fill_blank",
+        "title": "Keep Positive Numbers",
+        "prompt": "Finish the filter condition to keep numbers greater than 0.",
+        "starterCode": "nums = [-3, 4, -1, 7]\npos = [n for n in nums ___ n > 0]\nprint(pos)",
+        "solutionCode": "nums = [-3, 4, -1, 7]\npos = [n for n in nums if n > 0]\nprint(pos)",
+        "acceptedPatterns": ["if n > 0]"],
+        "hint": "Use the if keyword at the end of the comprehension.",
+        "expectedOutput": "[4, 7]"
+      },
+      {
+        "id": "py_21_c2",
+        "type": "logic",
+        "title": "Squares 1 to 4",
+        "prompt": "Build squares = [1, 4, 9, 16] using a list comprehension over range(1, 5).",
+        "starterCode": "squares = ",
+        "solutionCode": "squares = [n * n for n in range(1, 5)]\nprint(squares)",
+        "acceptedPatterns": ["for ", "in range(1, 5)", "]"],
+        "hint": "Write [n * n for n in range(1, 5)].",
+        "expectedOutput": "[1, 4, 9, 16]"
+      }
+    ]
+  },
+  {
+    "id": "py_22_exception_handling",
+    "order": 22,
+    "title": "Exception handling",
+    "track": "intermediate",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Catch runtime errors gracefully using try and except",
+      "Use else and finally for cleanup and safe control flow"
+    ],
+    "whatItMeans": "Exceptions are runtime errors like dividing by zero or bad input. try/except catches them so your app does not crash.",
+    "whyUsed": "User inputs, files, and networks can fail unexpectedly. Exception handling turns crashes into helpful messages and safe recovery.",
+    "explanationEn": "Put risky code in try:, handle specific errors like ValueError in except ValueError:, and put guaranteed cleanup in finally:.",
+    "explanationHi": "try ke andar risky code likhte hain aur error aane par except block program ko crash hone se bachata hai. finally hamesha chalta hai.",
+    "syntaxRules": [
+      "Catch specific exceptions like ZeroDivisionError or ValueError",
+      "else runs only if try succeeded with no exception",
+      "finally always runs whether an error occurred or not"
+    ],
+    "exampleCode": "try:\n    num = int(\"abc\")\n    print(10 / num)\nexcept ValueError:\n    print(\"Please enter a valid number\")\nfinally:\n    print(\"Check finished\")",
+    "expectedOutput": "Please enter a valid number\nCheck finished",
+    "lineByLine": [
+      "Line 1-3: Tries converting 'abc' to int, which raises ValueError.",
+      "Line 4-5: Catches ValueError and prints friendly guidance.",
+      "Line 6-7: finally executes unconditionally."
+    ],
+    "commonMistakes": [
+      "Using bare except: everywhere and hiding real bugs",
+      "Catching the wrong exception type (e.g., KeyError instead of ValueError)"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Safe Division",
+        "prompt": "Handle ZeroDivisionError safely.",
+        "code": "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero\")",
+        "expectedOutput": "Cannot divide by zero"
+      },
+      {
+        "level": "Intermediate",
+        "title": "try-except-else",
+        "prompt": "Run the else block when int parsing succeeds.",
+        "code": "try:\n    val = int(\"42\")\nexcept ValueError:\n    print(\"Bad input\")\nelse:\n    print(\"Parsed:\", val)",
+        "expectedOutput": "Parsed: 42"
+      },
+      {
+        "level": "Advanced",
+        "title": "Raise Custom ValueError",
+        "prompt": "Validate age and raise ValueError on negative values.",
+        "code": "def set_age(age):\n    if age < 0:\n        raise ValueError(\"Age cannot be negative\")\n\ntry:\n    set_age(-2)\nexcept ValueError as err:\n    print(\"Error:\", err)",
+        "expectedOutput": "Error: Age cannot be negative"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_22_q1",
+        "type": "output",
+        "question": "What does this block print?",
+        "codeSnippet": "try:\n    x = 8 / 2\nexcept ZeroDivisionError:\n    print(\"Err\")\nelse:\n    print(\"OK\")\nfinally:\n    print(\"Done\")",
+        "options": ["Err\nDone", "OK\nDone", "Done", "OK"],
+        "correctIndex": 1,
+        "explanation": "No error occurred, so else prints OK and finally prints Done."
+      },
+      {
+        "id": "py_22_q2",
+        "type": "find_error",
+        "question": "Why isn't the ValueError caught if items = [1, 2] and we run int(\"x\")?",
+        "codeSnippet": "try:\n    val = int(\"x\")\nexcept IndexError:\n    print(\"Caught\")",
+        "options": [
+          "int(\"x\") raises ValueError, which IndexError does not catch",
+          "try blocks cannot call int()",
+          "IndexError runs before try",
+          "except needs parentheses"
+        ],
+        "correctIndex": 0,
+        "explanation": "int(\"x\") raises ValueError, not IndexError."
+      },
+      {
+        "id": "py_22_q3",
+        "type": "concept",
+        "question": "Which block runs regardless of whether an exception was raised?",
+        "codeSnippet": "",
+        "options": ["except", "else", "finally", "catch"],
+        "correctIndex": 2,
+        "explanation": "The finally block always executes after try/except/else."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_22_c1",
+        "type": "fill_blank",
+        "title": "Catch Division by Zero",
+        "prompt": "Fill in the right exception class name.",
+        "starterCode": "try:\n    print(5 / 0)\nexcept ___:\n    print(\"Zero!\")",
+        "solutionCode": "try:\n    print(5 / 0)\nexcept ZeroDivisionError:\n    print(\"Zero!\")",
+        "acceptedPatterns": ["ZeroDivisionError"],
+        "hint": "Dividing by 0 raises ZeroDivisionError.",
+        "expectedOutput": "Zero!"
+      },
+      {
+        "id": "py_22_c2",
+        "type": "logic",
+        "title": "Safe Int Parser",
+        "prompt": "Wrap int(text) in try/except ValueError returning 0 on error.",
+        "starterCode": "def to_int(text):\n    ",
+        "solutionCode": "def to_int(text):\n    try:\n        return int(text)\n    except ValueError:\n        return 0",
+        "acceptedPatterns": ["try:", "return int(text)", "except ValueError:", "return 0"],
+        "hint": "Use try: return int(text) and except ValueError: return 0.",
+        "expectedOutput": "0 (for to_int('abc'))"
+      }
+    ]
+  },
+  {
+    "id": "py_23_file_handling",
+    "order": 23,
+    "title": "File handling",
+    "track": "intermediate",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Open, read, and write text files safely with the with statement",
+      "Understand r, w, and a file modes"
+    ],
+    "whatItMeans": "File handling lets programs save data to disk and read it back later using open() and context managers (with).",
+    "whyUsed": "Variables in memory disappear when a program exits. Files preserve logs, notes, CSV exports, and configurations.",
+    "explanationEn": "Use with open(\"notes.txt\", \"w\") as f: so Python closes the file automatically even if an error occurs.",
+    "explanationHi": "with open(...) as f: se file safe tarike se open aur automatically close hoti hai. 'r' padhne, 'w' likhne, aur 'a' append karne ke liye hai.",
+    "syntaxRules": [
+      "Mode 'r': read existing file (error if missing)",
+      "Mode 'w': create or overwrite file completely",
+      "Mode 'a': append new lines to the end without erasing"
+    ],
+    "exampleCode": "with open(\"notes.txt\", \"w\") as file:\n    file.write(\"Day 1: Learned Python\\n\")\n\nwith open(\"notes.txt\", \"r\") as file:\n    print(file.read().strip())",
+    "expectedOutput": "Day 1: Learned Python",
+    "lineByLine": [
+      "Line 1-2: Opens notes.txt in write mode and writes one line.",
+      "Line 4-5: Reopens notes.txt in read mode and prints trimmed content."
+    ],
+    "commonMistakes": [
+      "Using 'w' mode when you meant 'a', erasing all existing data",
+      "Forgetting file.close() when not using a with block"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Write a Note",
+        "prompt": "Write text using a with context manager.",
+        "code": "with open(\"log.txt\", \"w\") as f:\n    f.write(\"System Ready\")",
+        "expectedOutput": "Created log.txt with 'System Ready'"
+      },
+      {
+        "level": "Intermediate",
+        "title": "Append and Read Lines",
+        "prompt": "Append a line then loop through lines.",
+        "code": "with open(\"log.txt\", \"a\") as f:\n    f.write(\"\\nScore: 95\")\n\nwith open(\"log.txt\", \"r\") as f:\n    for line in f:\n        print(line.strip())",
+        "expectedOutput": "System Ready\nScore: 95"
+      },
+      {
+        "level": "Advanced",
+        "title": "Safe File Read",
+        "prompt": "Handle FileNotFoundError when a file is absent.",
+        "code": "try:\n    with open(\"missing.txt\", \"r\") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print(\"File not found\")",
+        "expectedOutput": "File not found"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_23_q1",
+        "type": "concept",
+        "question": "Why is with open(...) preferred over f = open(...)?",
+        "codeSnippet": "",
+        "options": [
+          "It writes data twice as fast",
+          "It automatically closes the file when exiting the block",
+          "It encrypts the file",
+          "It prevents syntax errors"
+        ],
+        "correctIndex": 1,
+        "explanation": "The with context manager guarantees file.close() runs automatically."
+      },
+      {
+        "id": "py_23_q2",
+        "type": "find_error",
+        "question": "What happens if notes.txt already has 10 lines and you run open(\"notes.txt\", \"w\")?",
+        "codeSnippet": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"New line\")",
+        "options": [
+          "Old content is erased before writing 'New line'",
+          "Old content stays and 'New line' is appended",
+          "Python raises FileExistsError",
+          "Nothing changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Write mode ('w') truncates existing files. Use 'a' to append."
+      },
+      {
+        "id": "py_23_q3",
+        "type": "output",
+        "question": "Which mode opens a file strictly for reading?",
+        "codeSnippet": "",
+        "options": ["\"r\"", "\"w\"", "\"a\"", "\"x\""],
+        "correctIndex": 0,
+        "explanation": "'r' stands for read mode (also the default mode)."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_23_c1",
+        "type": "fill_blank",
+        "title": "Append Mode",
+        "prompt": "Open data.txt so existing lines are preserved and new text is added at the end.",
+        "starterCode": "with open(\"data.txt\", ___) as f:\n    f.write(\"\\nMore\")",
+        "solutionCode": "with open(\"data.txt\", \"a\") as f:\n    f.write(\"\\nMore\")",
+        "acceptedPatterns": ["\"a\"", "'a'"],
+        "hint": "Append mode uses the letter a.",
+        "expectedOutput": "Appends '\\nMore' to data.txt"
+      },
+      {
+        "id": "py_23_c2",
+        "type": "logic",
+        "title": "Read File Content",
+        "prompt": "Open 'info.txt' in read mode with 'with' and print f.read().",
+        "starterCode": "# Read and print info.txt\n",
+        "solutionCode": "with open(\"info.txt\", \"r\") as f:\n    print(f.read())",
+        "acceptedPatterns": ["with open(", "read()"],
+        "hint": "Use with open(\"info.txt\", \"r\") as f: and f.read().",
+        "expectedOutput": "Prints contents of info.txt"
+      }
+    ]
+  },
+  {
+    "id": "py_24_modules_packages",
+    "order": 24,
+    "title": "Modules and packages",
+    "track": "intermediate",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Import standard library modules with import and from ... import",
+      "Organize reusable code across modules and package folders"
+    ],
+    "whatItMeans": "A module is any .py file of functions and classes. A package is a folder of related modules (often containing __init__.py).",
+    "whyUsed": "Instead of writing everything from scratch or stuffing 5,000 lines into one file, modules let you reuse math, random, datetime, and external libraries like NumPy.",
+    "explanationEn": "Use import math to access math.sqrt(16), import math as m for a short alias, or from math import sqrt to import a single symbol.",
+    "explanationHi": "Module ek .py file hoti hai jisme functions hote hain, aur package modules ka folder hai. import se aap built-in aur third-party code use karte hain.",
+    "syntaxRules": [
+      "import module_name loads the entire module namespace",
+      "import module_name as alias creates a shorthand like import numpy as np",
+      "from module_name import item imports a specific function directly"
+    ],
+    "exampleCode": "import math\nfrom datetime import date\n\nprint(int(math.sqrt(81)))\nprint(date(2026, 1, 15).year)",
+    "expectedOutput": "9\n2026",
+    "lineByLine": [
+      "Line 1: Imports Python's built-in math module.",
+      "Line 2: Imports only the date class from datetime.",
+      "Line 4: Computes sqrt(81) -> 9.",
+      "Line 5: Accesses the year attribute -> 2026."
+    ],
+    "commonMistakes": [
+      "Naming your own file math.py or random.py, which shadows the standard library",
+      "Using wildcard from module import * and overwriting existing names"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Standard Math Module",
+        "prompt": "Compute square root and ceil using math.",
+        "code": "import math\nprint(math.ceil(4.2), int(math.sqrt(25)))",
+        "expectedOutput": "5 5"
+      },
+      {
+        "level": "Intermediate",
+        "title": "Module Alias",
+        "prompt": "Import statistics with alias st and calculate mean.",
+        "code": "import statistics as st\nprint(st.mean([10, 20, 30]))",
+        "expectedOutput": "20"
+      },
+      {
+        "level": "Advanced",
+        "title": "Main Guard Pattern",
+        "prompt": "Prevent helper code from running when imported as a module.",
+        "code": "def helper():\n    return \"Ready\"\n\nif __name__ == \"__main__\":\n    print(helper())",
+        "expectedOutput": "Ready"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_24_q1",
+        "type": "output",
+        "question": "What does this print?",
+        "codeSnippet": "from math import pow as p\nprint(int(p(2, 4)))",
+        "options": ["8", "16", "6", "NameError"],
+        "correctIndex": 1,
+        "explanation": "pow is aliased to p, and p(2, 4) = 16.0 -> int is 16."
+      },
+      {
+        "id": "py_24_q2",
+        "type": "find_error",
+        "question": "Why might saving your script as random.py break import random?",
+        "codeSnippet": "# File: random.py\nimport random\nprint(random.randint(1, 5))",
+        "options": [
+          "Python imports your own random.py file instead of the standard library",
+          "random does not have randint",
+          "randint needs 3 arguments",
+          "Modules cannot be imported at line 2"
+        ],
+        "correctIndex": 0,
+        "explanation": "Local filenames take priority on sys.path and shadow standard modules."
+      },
+      {
+        "id": "py_24_q3",
+        "type": "concept",
+        "question": "What is the purpose of if __name__ == \"__main__\": in a Python module?",
+        "codeSnippet": "",
+        "options": [
+          "Runs code only when the file is executed directly, not when imported",
+          "Marks a module as private",
+          "Converts a script into a package",
+          "Imports all sub-packages"
+        ],
+        "correctIndex": 0,
+        "explanation": "When imported, __name__ is the module name; when run directly, it is '__main__'."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_24_c1",
+        "type": "fill_blank",
+        "title": "Aliased Import",
+        "prompt": "Import math using the alias m.",
+        "starterCode": "import math ___ m\nprint(m.pi > 3)",
+        "solutionCode": "import math as m\nprint(m.pi > 3)",
+        "acceptedPatterns": ["import math as m"],
+        "hint": "Use the as keyword to assign an alias.",
+        "expectedOutput": "True"
+      },
+      {
+        "id": "py_24_c2",
+        "type": "logic",
+        "title": "Import sqrt Directly",
+        "prompt": "Import only sqrt from math and print int(sqrt(49)).",
+        "starterCode": "# Import sqrt directly\n",
+        "solutionCode": "from math import sqrt\nprint(int(sqrt(49)))",
+        "acceptedPatterns": ["from math import sqrt", "sqrt(49)"],
+        "hint": "Use from math import sqrt.",
+        "expectedOutput": "7"
+      }
+    ]
+  },
+  {
+    "id": "py_25_oop_intro",
+    "order": 25,
+    "title": "Object-oriented programming",
+    "track": "intermediate",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Understand OOP pillars: encapsulation, abstraction, inheritance, polymorphism",
+      "Bundle related state (attributes) and behavior (methods) together"
+    ],
+    "whatItMeans": "Object-Oriented Programming (OOP) models software around objects that hold both data and functions operating on that data.",
+    "whyUsed": "Instead of passing loose dictionaries and globals everywhere, OOP keeps state protected and code modular as applications scale.",
+    "explanationEn": "Think of a class as a blueprint (e.g., BankAccount) and objects as real instances with state (balance) and methods (deposit, withdraw).",
+    "explanationHi": "OOP programming me data aur methods ko objects ke andar ek sath rakha jata hai taaki code clean, safe aur modular rahe.",
+    "syntaxRules": [
+      "Encapsulation keeps internal state updated through methods",
+      "Methods inside a class take self as their first parameter",
+      "__init__ initializes an object's starting state"
+    ],
+    "exampleCode": "class Wallet:\n    def __init__(self, balance):\n        self.balance = balance\n\n    def add(self, amount):\n        self.balance += amount\n\nw = Wallet(100)\nw.add(50)\nprint(w.balance)",
+    "expectedOutput": "150",
+    "lineByLine": [
+      "Line 1-3: Blueprint Wallet stores balance per instance.",
+      "Line 5-6: add() safely updates the instance's balance.",
+      "Line 8-10: Creates a Wallet at 100, adds 50, prints 150."
+    ],
+    "commonMistakes": [
+      "Confusing a class blueprint with an object instance",
+      "Forgetting self inside method signatures"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Counter Blueprint",
+        "prompt": "Type a basic encapsulated counter class.",
+        "code": "class Counter:\n    def __init__(self):\n        self.value = 0\n\n    def inc(self):\n        self.value += 1\n\nc = Counter()\nc.inc()\nprint(c.value)",
+        "expectedOutput": "1"
+      },
+      {
+        "level": "Intermediate",
+        "title": "Guarded Withdrawal",
+        "prompt": "Validate balance before deducting funds.",
+        "code": "class Account:\n    def __init__(self, bal):\n        self._bal = bal\n\n    def withdraw(self, amt):\n        if amt <= self._bal:\n            self._bal -= amt\n        return self._bal\n\nacc = Account(80)\nprint(acc.withdraw(30))",
+        "expectedOutput": "50"
+      },
+      {
+        "level": "Advanced",
+        "title": "Custom __str__ Representation",
+        "prompt": "Format object printing cleanly with __str__.",
+        "code": "class Player:\n    def __init__(self, name, xp):\n        self.name = name\n        self.xp = xp\n\n    def __str__(self):\n        return f\"{self.name} ({self.xp} XP)\"\n\nprint(Player(\"Nova\", 250))",
+        "expectedOutput": "Nova (250 XP)"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_25_q1",
+        "type": "concept",
+        "question": "Which OOP concept bundles data and methods while hiding internal details?",
+        "codeSnippet": "",
+        "options": ["Recursion", "Encapsulation", "Concatenation", "Slicing"],
+        "correctIndex": 1,
+        "explanation": "Encapsulation groups attributes and methods together and protects internal state."
+      },
+      {
+        "id": "py_25_q2",
+        "type": "output",
+        "question": "What does this code print?",
+        "codeSnippet": "class Box:\n    def __init__(self, n):\n        self.n = n * 2\nb = Box(5)\nprint(b.n)",
+        "options": ["5", "10", "Box(5)", "Error"],
+        "correctIndex": 1,
+        "explanation": "__init__ stores n * 2 = 10 in b.n."
+      },
+      {
+        "id": "py_25_q3",
+        "type": "find_error",
+        "question": "What is missing from the reset method?",
+        "codeSnippet": "class Score:\n    def reset():\n        print(\"Reset\")",
+        "options": [
+          "self parameter in def reset(self):",
+          "A return statement",
+          "Parentheses after class Score",
+          "Quotes around class"
+        ],
+        "correctIndex": 0,
+        "explanation": "Instance methods must accept self as the first parameter."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_25_c1",
+        "type": "fill_blank",
+        "title": "Initialize Instance Attribute",
+        "prompt": "Bind title to the current instance using self.",
+        "starterCode": "class Task:\n    def __init__(self, title):\n        ___.title = title\nt = Task(\"Code\")\nprint(t.title)",
+        "solutionCode": "class Task:\n    def __init__(self, title):\n        self.title = title\nt = Task(\"Code\")\nprint(t.title)",
+        "acceptedPatterns": ["self.title = title"],
+        "hint": "Use self to refer to the object instance.",
+        "expectedOutput": "Code"
+      },
+      {
+        "id": "py_25_c2",
+        "type": "logic",
+        "title": "Lamp Toggle Method",
+        "prompt": "Add toggle(self) that flips self.on between False and True.",
+        "starterCode": "class Lamp:\n    def __init__(self):\n        self.on = False\n    ",
+        "solutionCode": "class Lamp:\n    def __init__(self):\n        self.on = False\n    def toggle(self):\n        self.on = not self.on",
+        "acceptedPatterns": ["def toggle(self):", "not self.on"],
+        "hint": "Set self.on = not self.on inside def toggle(self):.",
+        "expectedOutput": "Flips Lamp.on state"
+      }
+    ]
+  },
+  {
+    "id": "py_26_classes_objects",
+    "order": 26,
+    "title": "Classes and objects",
+    "track": "intermediate",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Instantiate multiple independent objects from one class",
+      "Distinguish class attributes from instance attributes"
+    ],
+    "whatItMeans": "A class defines the structure, while each object created from ClassName() has its own independent instance attributes.",
+    "whyUsed": "Games, apps, and APIs use classes to represent users, items, or sensors where each instance tracks its own values.",
+    "explanationEn": "Attributes defined directly inside class (outside methods) are shared class attributes; attributes on self inside __init__ belong to each object.",
+    "explanationHi": "Ek class se aap kai alag objects bana sakte ho. self.attr har object ka apna data hota hai jabki class variable sab objects me share hota hai.",
+    "syntaxRules": [
+      "Class names use PascalCase (e.g., StudentRecord)",
+      "__init__(self, ...) runs automatically when calling ClassName(...)",
+      "Avoid mutable defaults like items = [] as class attributes"
+    ],
+    "exampleCode": "class Student:\n    school = \"TypeNova Academy\"\n\n    def __init__(self, name, score):\n        self.name = name\n        self.score = score\n\ns1 = Student(\"Kiran\", 92)\ns2 = Student(\"Zara\", 88)\nprint(s1.name, s1.school)\nprint(s2.name, s2.score)",
+    "expectedOutput": "Kiran TypeNova Academy\nZara 88",
+    "lineByLine": [
+      "Line 2: school is shared by every Student object.",
+      "Line 4-6: __init__ assigns unique name and score to each student.",
+      "Line 8-9: Instantiates two separate Student objects.",
+      "Line 10-11: Prints attributes from s1 and s2."
+    ],
+    "commonMistakes": [
+      "Putting a mutable list on the class so every object shares the same list",
+      "Spelling __init__ with a single underscore (_init_)"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Two Car Objects",
+        "prompt": "Create two Car instances with distinct brands.",
+        "code": "class Car:\n    def __init__(self, brand):\n        self.brand = brand\n\nc1 = Car(\"Tata\")\nc2 = Car(\"Honda\")\nprint(c1.brand, c2.brand)",
+        "expectedOutput": "Tata Honda"
+      },
+      {
+        "level": "Intermediate",
+        "title": "Method Returning Summary",
+        "prompt": "Call a method on an object to compute an area.",
+        "code": "class Rect:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n\n    def area(self):\n        return self.w * self.h\n\nr = Rect(6, 5)\nprint(r.area())",
+        "expectedOutput": "30"
+      },
+      {
+        "level": "Advanced",
+        "title": "Instance List Safety",
+        "prompt": "Initialize an empty list safely per instance.",
+        "code": "class Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\nc1 = Cart()\nc2 = Cart()\nc1.add(\"Book\")\nprint(c1.items, c2.items)",
+        "expectedOutput": "['Book'] []"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_26_q1",
+        "type": "output",
+        "question": "What does this print?",
+        "codeSnippet": "class Tag:\n    kind = \"label\"\n    def __init__(self, name):\n        self.name = name\na = Tag(\"v1\")\nb = Tag(\"v2\")\nprint(a.kind, b.name)",
+        "options": ["label v2", "v1 v2", "label label", "Error"],
+        "correctIndex": 0,
+        "explanation": "kind is a shared class attribute ('label') and b.name is 'v2'."
+      },
+      {
+        "id": "py_26_q2",
+        "type": "find_error",
+        "question": "Why does Dog(\"Rex\") raise a TypeError here?",
+        "codeSnippet": "class Dog:\n    def _init_(self, name):\n        self.name = name\nd = Dog(\"Rex\")",
+        "options": [
+          "_init_ uses single underscores instead of double __init__",
+          "Dog cannot take strings",
+          "self must be last",
+          "class needs parentheses"
+        ],
+        "correctIndex": 0,
+        "explanation": "Python constructors must be spelled __init__ with two underscores on each side."
+      },
+      {
+        "id": "py_26_q3",
+        "type": "concept",
+        "question": "When does __init__ execute?",
+        "codeSnippet": "",
+        "options": [
+          "Only when called manually via obj.__init__()",
+          "Automatically whenever a new object is created",
+          "When the file is imported",
+          "When the object is deleted"
+        ],
+        "correctIndex": 1,
+        "explanation": "Calling ClassName(...) triggers __init__ automatically to initialize the new object."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_26_c1",
+        "type": "fill_blank",
+        "title": "Instantiate User Object",
+        "prompt": "Create a User object u with username 'Rohan'.",
+        "starterCode": "class User:\n    def __init__(self, name):\n        self.name = name\nu = ___\nprint(u.name)",
+        "solutionCode": "class User:\n    def __init__(self, name):\n        self.name = name\nu = User(\"Rohan\")\nprint(u.name)",
+        "acceptedPatterns": ["User(\"Rohan\")", "User('Rohan')"],
+        "hint": "Call the class like a function: User(\"Rohan\").",
+        "expectedOutput": "Rohan"
+      },
+      {
+        "id": "py_26_c2",
+        "type": "logic",
+        "title": "Book Class with Author",
+        "prompt": "Write class Book with __init__(self, title, author) storing both on self.",
+        "starterCode": "class Book:\n    ",
+        "solutionCode": "class Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author",
+        "acceptedPatterns": ["def __init__(self, title, author):", "self.title = title", "self.author = author"],
+        "hint": "Define __init__(self, title, author) and assign self.title and self.author.",
+        "expectedOutput": "Stores title and author per Book"
+      }
+    ]
+  },
+  {
+    "id": "py_27_inheritance_polymorphism",
+    "order": 27,
+    "title": "Inheritance and polymorphism",
+    "track": "intermediate",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Inherit shared methods and attributes from a parent class",
+      "Override methods and extend parent behavior with super()"
+    ],
+    "whatItMeans": "Inheritance lets a child class reuse a parent class's code. Polymorphism lets different classes respond to the same method name in their own way.",
+    "whyUsed": "Avoid duplicating common logic across specialized types (e.g., Circle and Square sharing a Shape interface).",
+    "explanationEn": "Write class Child(Parent):. Use super().__init__(...) to run the parent constructor, and redefine methods to customize behavior.",
+    "explanationHi": "Inheritance me child class parent class ke features leti hai. Polymorphism me ek hi method name alag classes me alag kaam karta hai.",
+    "syntaxRules": [
+      "class SubClass(BaseClass): declares inheritance",
+      "super().method() invokes the parent class implementation",
+      "Same method name on different classes enables duck-typed polymorphism"
+    ],
+    "exampleCode": "class Animal:\n    def speak(self):\n        return \"...\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof!\"\n\nclass Cat(Animal):\n    def speak(self):\n        return \"Meow!\"\n\nfor pet in [Dog(), Cat()]:\n    print(pet.speak())",
+    "expectedOutput": "Woof!\nMeow!",
+    "lineByLine": [
+      "Line 1-3: Base class Animal defines speak().",
+      "Line 5-11: Dog and Cat inherit from Animal and override speak().",
+      "Line 13-14: Polymorphic loop calls pet.speak() on each instance."
+    ],
+    "commonMistakes": [
+      "Overriding __init__ in child without calling super().__init__() when parent attributes are needed",
+      "Creating deep unnecessary inheritance trees instead of simple composition"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Method Override",
+        "prompt": "Override greet() in a subclass.",
+        "code": "class Bot:\n    def greet(self):\n        print(\"Beep\")\n\nclass SmartBot(Bot):\n    def greet(self):\n        print(\"Hello Human\")\n\nSmartBot().greet()",
+        "expectedOutput": "Hello Human"
+      },
+      {
+        "level": "Intermediate",
+        "title": "Using super()",
+        "prompt": "Call the parent constructor with super().__init__.",
+        "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Coder(Person):\n    def __init__(self, name, lang):\n        super().__init__(name)\n        self.lang = lang\n\nc = Coder(\"Dev\", \"Python\")\nprint(c.name, c.lang)",
+        "expectedOutput": "Dev Python"
+      },
+      {
+        "level": "Advanced",
+        "title": "Polymorphic Area Loop",
+        "prompt": "Call .area() across different shape objects.",
+        "code": "class Square:\n    def __init__(self, s):\n        self.s = s\n    def area(self):\n        return self.s * self.s\n\nclass Rect:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n    def area(self):\n        return self.w * self.h\n\nfor shape in [Square(4), Rect(3, 5)]:\n    print(shape.area())",
+        "expectedOutput": "16\n15"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_27_q1",
+        "type": "output",
+        "question": "What does Bike().wheels print?",
+        "codeSnippet": "class Vehicle:\n    wheels = 2\nclass Bike(Vehicle):\n    pass\nprint(Bike().wheels)",
+        "options": ["0", "2", "None", "AttributeError"],
+        "correctIndex": 1,
+        "explanation": "Bike inherits the wheels attribute from Vehicle."
+      },
+      {
+        "id": "py_27_q2",
+        "type": "find_error",
+        "question": "Why does Sub().name raise AttributeError?",
+        "codeSnippet": "class Base:\n    def __init__(self):\n        self.name = \"Base\"\nclass Sub(Base):\n    def __init__(self):\n        self.tag = \"S\"\nprint(Sub().name)",
+        "options": [
+          "Sub.__init__ overrode Base.__init__ without calling super().__init__()",
+          "Base needs a class attribute",
+          "Sub cannot have its own __init__",
+          "print cannot access attributes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Without super().__init__(), Base.__init__ never runs to set self.name."
+      },
+      {
+        "id": "py_27_q3",
+        "type": "concept",
+        "question": "What is polymorphism in Python OOP?",
+        "codeSnippet": "",
+        "options": [
+          "A class having only private variables",
+          "Different classes implementing the same method interface differently",
+          "Deleting unused objects",
+          "Importing two modules on one line"
+        ],
+        "correctIndex": 1,
+        "explanation": "Polymorphism allows different types to share a method name with distinct implementations."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_27_c1",
+        "type": "fill_blank",
+        "title": "Inherit From Parent",
+        "prompt": "Make Admin inherit from User.",
+        "starterCode": "class User:\n    role = \"member\"\nclass Admin(___):\n    pass\nprint(Admin().role)",
+        "solutionCode": "class User:\n    role = \"member\"\nclass Admin(User):\n    pass\nprint(Admin().role)",
+        "acceptedPatterns": ["class Admin(User):"],
+        "hint": "Put the parent class name User inside parentheses.",
+        "expectedOutput": "member"
+      },
+      {
+        "id": "py_27_c2",
+        "type": "logic",
+        "title": "Call super().__init__",
+        "prompt": "Initialize self.id using super().__init__(id) inside ProUser.__init__.",
+        "starterCode": "class BaseUser:\n    def __init__(self, uid):\n        self.uid = uid\nclass ProUser(BaseUser):\n    def __init__(self, uid, tier):\n        \n        self.tier = tier",
+        "solutionCode": "class BaseUser:\n    def __init__(self, uid):\n        self.uid = uid\nclass ProUser(BaseUser):\n    def __init__(self, uid, tier):\n        super().__init__(uid)\n        self.tier = tier",
+        "acceptedPatterns": ["super().__init__(uid)"],
+        "hint": "Call super().__init__(uid) on the indented line.",
+        "expectedOutput": "Sets both uid and tier"
+      }
+    ]
+  },
+  {
+    "id": "py_28_iterators_generators",
+    "order": 28,
+    "title": "Iterators and generators",
+    "track": "intermediate",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Understand iter() and next() on Python iterators",
+      "Create memory-efficient generators using yield"
+    ],
+    "whatItMeans": "An iterator yields one item at a time using next(). A generator is a special function using yield that produces values lazily on demand.",
+    "whyUsed": "Generators stream massive datasets or infinite sequences using almost zero RAM compared to building giant lists.",
+    "explanationEn": "Replace return with yield inside a function. Calling it returns a generator object; each next() or loop step resumes right after yield.",
+    "explanationHi": "Generator function return ke bajay yield use karta hai, jisse values ek-ek karke demand par banti hain aur memory bachti hai.",
+    "syntaxRules": [
+      "yield pauses the function, saves state, and emits one value",
+      "next(gen) advances to the next yielded item",
+      "Generator expression uses parentheses: (x*x for x in range(5))"
+    ],
+    "exampleCode": "def count_up(limit):\n    n = 1\n    while n <= limit:\n        yield n\n        n += 1\n\nfor num in count_up(3):\n    print(num)",
+    "expectedOutput": "1\n2\n3",
+    "lineByLine": [
+      "Line 1-5: count_up pauses at yield n on each iteration.",
+      "Line 7-8: for loop pulls 1, 2, and 3 lazily without building a list."
+    ],
+    "commonMistakes": [
+      "Reusing an exhausted generator after it finishes without recreating it",
+      "Using return inside a loop expecting multiple items"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Manual next() Calls",
+        "prompt": "Step through a list iterator manually.",
+        "code": "it = iter([\"A\", \"B\"])\nprint(next(it))\nprint(next(it))",
+        "expectedOutput": "A\nB"
+      },
+      {
+        "level": "Intermediate",
+        "title": "Even Number Generator",
+        "prompt": "Yield even numbers up to max_val.",
+        "code": "def evens(max_val):\n    for i in range(2, max_val + 1, 2):\n        yield i\n\nprint(list(evens(6)))",
+        "expectedOutput": "[2, 4, 6]"
+      },
+      {
+        "level": "Advanced",
+        "title": "Generator Expression",
+        "prompt": "Sum squares lazily without creating a list in memory.",
+        "code": "total = sum(x * x for x in range(1, 5))\nprint(total)",
+        "expectedOutput": "30"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_28_q1",
+        "type": "output",
+        "question": "What does this print?",
+        "codeSnippet": "def gen():\n    yield 10\n    yield 20\ng = gen()\nprint(next(g), next(g))",
+        "options": ["10 10", "10 20", "20 10", "[10, 20]"],
+        "correctIndex": 1,
+        "explanation": "First next(g) yields 10, second next(g) resumes and yields 20."
+      },
+      {
+        "id": "py_28_q2",
+        "type": "find_error",
+        "question": "Why does the second print(list(g)) output []?",
+        "codeSnippet": "g = (x for x in [1, 2])\nprint(list(g))\nprint(list(g))",
+        "options": [
+          "Generators are single-pass iterators and become exhausted after first consumption",
+          "list() deletes variables",
+          "Tuple syntax requires brackets",
+          "yield is missing"
+        ],
+        "correctIndex": 0,
+        "explanation": "Once a generator is fully consumed, further iterations yield nothing."
+      },
+      {
+        "id": "py_28_q3",
+        "type": "concept",
+        "question": "Which keyword turns a Python function into a generator?",
+        "codeSnippet": "",
+        "options": ["emit", "yield", "stream", "next"],
+        "correctIndex": 1,
+        "explanation": "Any function containing yield returns a generator iterator."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_28_c1",
+        "type": "fill_blank",
+        "title": "Yield Steps",
+        "prompt": "Emit each step lazily using yield.",
+        "starterCode": "def steps():\n    ___ \"one\"\n    ___ \"two\"\nprint(list(steps()))",
+        "solutionCode": "def steps():\n    yield \"one\"\n    yield \"two\"\nprint(list(steps()))",
+        "acceptedPatterns": ["yield \"one\"", "yield \"two\""],
+        "hint": "Replace ___ with yield.",
+        "expectedOutput": "['one', 'two']"
+      },
+      {
+        "id": "py_28_c2",
+        "type": "logic",
+        "title": "Triple Generator",
+        "prompt": "Write gen_triples(n) that yields i * 3 for i in range(1, n + 1).",
+        "starterCode": "def gen_triples(n):\n    ",
+        "solutionCode": "def gen_triples(n):\n    for i in range(1, n + 1):\n        yield i * 3",
+        "acceptedPatterns": ["for i in range(1, n + 1):", "yield i * 3"],
+        "hint": "Loop over range(1, n + 1) and yield i * 3.",
+        "expectedOutput": "[3, 6, 9] for list(gen_triples(3))"
+      }
+    ]
+  }
+]

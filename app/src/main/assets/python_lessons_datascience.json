@@ -1,0 +1,575 @@
+[
+  {
+    "id": "py_29_numpy_intro",
+    "order": 29,
+    "title": "NumPy introduction",
+    "track": "data_science",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Import NumPy with the standard np alias",
+      "Create 1D and 2D ndarray structures and inspect shape and dtype"
+    ],
+    "whatItMeans": "NumPy (Numerical Python) is the foundation library for fast scientific computing in Python using fixed-type multidimensional arrays called ndarray.",
+    "whyUsed": "Standard Python lists are slow for millions of numbers. NumPy stores numbers contiguously in C-backed memory, making math 10x–100x faster.",
+    "explanationEn": "Always import numpy as np. Pass a Python list into np.array([...]), or use np.zeros((rows, cols)) and np.arange(start, stop).",
+    "explanationHi": "NumPy fast numerical arrays deta hai. Standard practice me ise import numpy as np likhte hain aur np.array() se array banate hain.",
+    "syntaxRules": [
+      "import numpy as np",
+      "arr = np.array([10, 20, 30])",
+      "arr.shape returns dimensions tuple; arr.dtype shows element type"
+    ],
+    "exampleCode": "import numpy as np\n\ntemps = np.array([28.5, 30.0, 27.4, 31.2])\nprint(temps)\nprint(\"Shape:\", temps.shape, \"Type:\", temps.dtype)",
+    "expectedOutput": "[28.5 30.  27.4 31.2]\nShape: (4,) Type: float64",
+    "lineByLine": [
+      "Line 1: Imports NumPy with standard alias np.",
+      "Line 3: Converts a list of sensor temperatures into a float64 ndarray.",
+      "Line 4: Prints array values.",
+      "Line 5: Inspects array shape (4,) and data type float64."
+    ],
+    "commonMistakes": [
+      "Passing comma-separated items np.array(1, 2, 3) instead of a list np.array([1, 2, 3])",
+      "Mixing strings and numbers inside an ndarray (forces all items to strings)"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Create First ndarray",
+        "prompt": "Import numpy as np and print a 1D array of WPM scores.",
+        "code": "import numpy as np\nwpm = np.array([45, 52, 60])\nprint(wpm)",
+        "expectedOutput": "[45 52 60]"
+      },
+      {
+        "level": "Intermediate",
+        "title": "Matrix Shape & Zeros",
+        "prompt": "Create a 2x3 zero matrix and print its shape.",
+        "code": "import numpy as np\ngrid = np.zeros((2, 3))\nprint(grid.shape)",
+        "expectedOutput": "(2, 3)"
+      },
+      {
+        "level": "Advanced",
+        "title": "Range Array Reshape",
+        "prompt": "Build numbers 0..5 and reshape into 2 rows by 3 columns.",
+        "code": "import numpy as np\nmat = np.arange(6).reshape(2, 3)\nprint(mat)",
+        "expectedOutput": "[[0 1 2]\n [3 4 5]]"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_29_q1",
+        "type": "output",
+        "question": "What does grid.shape print?",
+        "codeSnippet": "import numpy as np\ngrid = np.array([[1, 2, 3], [4, 5, 6]])\nprint(grid.shape)",
+        "options": ["(3, 2)", "(2, 3)", "(6,)", "[2, 3]"],
+        "correctIndex": 1,
+        "explanation": "The array has 2 rows and 3 columns, so shape is (2, 3)."
+      },
+      {
+        "id": "py_29_q2",
+        "type": "find_error",
+        "question": "Why does np.array(10, 20, 30) raise a TypeError?",
+        "codeSnippet": "import numpy as np\na = np.array(10, 20, 30)",
+        "options": [
+          "Values must be wrapped inside brackets as one list: np.array([10, 20, 30])",
+          "NumPy arrays only accept floats",
+          "np must be uppercase",
+          "30 exceeds array limits"
+        ],
+        "correctIndex": 0,
+        "explanation": "np.array() takes a single sequence object such as a list, not separate positional numbers."
+      },
+      {
+        "id": "py_29_q3",
+        "type": "concept",
+        "question": "What happens if you pass [1, 2, \"3\"] to np.array()?",
+        "codeSnippet": "",
+        "options": [
+          "All elements become strings because ndarrays are homogeneous",
+          "It keeps mixed int and str types",
+          "It drops \"3\"",
+          "It sums them automatically"
+        ],
+        "correctIndex": 0,
+        "explanation": "NumPy arrays hold a single uniform dtype, upcasting integers to strings here."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_29_c1",
+        "type": "fill_blank",
+        "title": "Standard NumPy Import",
+        "prompt": "Import NumPy with the conventional alias and create an array.",
+        "starterCode": "import numpy ___ np\na = np.array([5, 10, 15])\nprint(a.size)",
+        "solutionCode": "import numpy as np\na = np.array([5, 10, 15])\nprint(a.size)",
+        "acceptedPatterns": ["import numpy as np"],
+        "hint": "Use as np to alias numpy.",
+        "expectedOutput": "3"
+      },
+      {
+        "id": "py_29_c2",
+        "type": "logic",
+        "title": "Build Ones Vector",
+        "prompt": "Create an array of four 1s using np.ones(4) and print its shape.",
+        "starterCode": "import numpy as np\nones_arr = ",
+        "solutionCode": "import numpy as np\nones_arr = np.ones(4)\nprint(ones_arr.shape)",
+        "acceptedPatterns": ["np.ones(4)", ".shape"],
+        "hint": "Assign np.ones(4) and print ones_arr.shape.",
+        "expectedOutput": "(4,)"
+      }
+    ]
+  },
+  {
+    "id": "py_30_numpy_operations",
+    "order": 30,
+    "title": "NumPy arrays and operations",
+    "track": "data_science",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Perform vectorized element-wise arithmetic without loops",
+      "Use boolean masks, slicing, mean(), sum(), and max()"
+    ],
+    "whatItMeans": "Vectorized operations apply math (+, *, >) across every element of an array simultaneously. Boolean indexing filters matching elements in one step.",
+    "whyUsed": "Cleaning datasets, scaling sensor readings, or computing averages across thousands of rows takes one readable line.",
+    "explanationEn": "Unlike Python lists where [1, 2] * 2 repeats the list, np.array([1, 2]) * 2 multiplies every element: [2, 4].",
+    "explanationHi": "NumPy arrays par math (+, *, /) bina for loop ke har element par ek sath lagti hai. Masking se aap condition ke hisab se values nikal sakte hain.",
+    "syntaxRules": [
+      "Vectorized math: prices * 1.18 adds 18% to every item",
+      "Boolean filter: scores[scores >= 80]",
+      "Aggregations: arr.mean(), arr.sum(), arr.max(), np.median(arr)"
+    ],
+    "exampleCode": "import numpy as np\n\nscores = np.array([65, 82, 91, 74])\nboosted = scores + 5\nhigh = boosted[boosted >= 85]\nprint(\"Avg:\", scores.mean())\nprint(\"High:\", high)",
+    "expectedOutput": "Avg: 78.0\nHigh: [87 96]",
+    "lineByLine": [
+      "Line 3: Daily typing WPM scores.",
+      "Line 4: Broadcasts +5 to every element at once.",
+      "Line 5: Selects only boosted scores >= 85.",
+      "Line 6-7: Prints average score and high performers."
+    ],
+    "commonMistakes": [
+      "Using Python 'and'/'or' instead of '&'/'|' for NumPy boolean masks",
+      "Expecting list concatenation when adding two NumPy arrays with +"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Vectorized Scaling",
+        "prompt": "Convert kilometers to meters across an array.",
+        "code": "import numpy as np\nkm = np.array([1.5, 3.0, 5.0])\nmeters = km * 1000\nprint(meters)",
+        "expectedOutput": "[1500. 3000. 5000.]"
+      },
+      {
+        "level": "Intermediate",
+        "title": "Boolean Mask Filter",
+        "prompt": "Filter temperatures strictly above 30.",
+        "code": "import numpy as np\ntemps = np.array([28, 33, 29, 36])\nhot = temps[temps > 30]\nprint(hot)",
+        "expectedOutput": "[33 36]"
+      },
+      {
+        "level": "Advanced",
+        "title": "2D Axis Summary",
+        "prompt": "Compute column sums using axis=0 on a 2D array.",
+        "code": "import numpy as np\nsales = np.array([[10, 20], [30, 40]])\nprint(\"Total:\", sales.sum(), \"Cols:\", sales.sum(axis=0))",
+        "expectedOutput": "Total: 100 Cols: [40 60]"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_30_q1",
+        "type": "output",
+        "question": "What does a + b print?",
+        "codeSnippet": "import numpy as np\na = np.array([2, 4])\nb = np.array([10, 20])\nprint(a + b)",
+        "options": ["[2, 4, 10, 20]", "[12, 24]", "[36]", "TypeError"],
+        "correctIndex": 1,
+        "explanation": "Adding two same-shape NumPy arrays performs element-wise addition."
+      },
+      {
+        "id": "py_30_q2",
+        "type": "find_error",
+        "question": "Why does (a > 2 and a < 8) fail on a NumPy array?",
+        "codeSnippet": "import numpy as np\na = np.array([1, 5, 9])\nmask = a > 2 and a < 8",
+        "options": [
+          "Element-wise masks require bitwise & with parentheses: (a > 2) & (a < 8)",
+          "Arrays cannot compare with <",
+          "mask is a reserved name",
+          "Parentheses cannot be used around expressions"
+        ],
+        "correctIndex": 0,
+        "explanation": "NumPy boolean array combination uses & and | rather than scalar and/or."
+      },
+      {
+        "id": "py_30_q3",
+        "type": "concept",
+        "question": "What does axis=0 compute in matrix.sum(axis=0)?",
+        "codeSnippet": "",
+        "options": [
+          "Sum down each column across rows",
+          "Sum across each row",
+          "Diagonal sum only",
+          "Average of all cells"
+        ],
+        "correctIndex": 0,
+        "explanation": "axis=0 collapses rows, producing one total per column."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_30_c1",
+        "type": "fill_blank",
+        "title": "Compute Array Mean",
+        "prompt": "Print the mean of the NumPy array.",
+        "starterCode": "import numpy as np\nx = np.array([10, 20, 30])\nprint(x.___())",
+        "solutionCode": "import numpy as np\nx = np.array([10, 20, 30])\nprint(x.mean())",
+        "acceptedPatterns": ["x.mean()"],
+        "hint": "Call the .mean() method on x.",
+        "expectedOutput": "20.0"
+      },
+      {
+        "id": "py_30_c2",
+        "type": "logic",
+        "title": "Double Evens Mask",
+        "prompt": "Filter nums for values >= 10 using boolean indexing.",
+        "starterCode": "import numpy as np\nnums = np.array([4, 12, 8, 25])\nbig = ",
+        "solutionCode": "import numpy as np\nnums = np.array([4, 12, 8, 25])\nbig = nums[nums >= 10]\nprint(big)",
+        "acceptedPatterns": ["nums[nums >= 10]"],
+        "hint": "Index nums with the boolean mask nums >= 10.",
+        "expectedOutput": "[12 25]"
+      }
+    ]
+  },
+  {
+    "id": "py_31_pandas_series_dataframe",
+    "order": 31,
+    "title": "Pandas Series and DataFrames",
+    "track": "data_science",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Create labeled 1D Series and 2D DataFrame tables",
+      "Inspect columns, shape, head(), and describe() summaries"
+    ],
+    "whatItMeans": "Pandas provides Series (a single labeled column) and DataFrame (a full spreadsheet-like table with named columns and row indices).",
+    "whyUsed": "DataFrames power almost every real-world CSV, Excel, analytics, and ML preprocessing pipeline in Python.",
+    "explanationEn": "Import pandas as pd. Build a DataFrame from a dictionary where keys become column names and list values become rows.",
+    "explanationHi": "Pandas me Series ek labeled column hota hai aur DataFrame ek poori table jisme rows aur named columns hote hain.",
+    "syntaxRules": [
+      "import pandas as pd",
+      "pd.DataFrame({\"col1\": [...], \"col2\": [...]})",
+      "df.head(), df.info(), df.describe(), df.shape inspect data quickly"
+    ],
+    "exampleCode": "import pandas as pd\n\ndata = {\n    \"student\": [\"Asha\", \"Kabir\", \"Neha\"],\n    \"wpm\": [54, 68, 61],\n    \"acc\": [95, 97, 94]\n}\ndf = pd.DataFrame(data)\nprint(df)\nprint(\"Avg WPM:\", df[\"wpm\"].mean())",
+    "expectedOutput": "  student  wpm  acc\n0    Asha   54   95\n1   Kabir   68   97\n2    Neha   61   94\nAvg WPM: 61.0",
+    "lineByLine": [
+      "Line 1: Imports Pandas as pd.",
+      "Line 3-7: Dictionary defining 3 columns and 3 rows.",
+      "Line 8: Converts dictionary to DataFrame.",
+      "Line 9-10: Displays table and computes mean of 'wpm' Series."
+    ],
+    "commonMistakes": [
+      "Passing column lists of unequal length to pd.DataFrame()",
+      "Spelling DataFrame with lowercase f (pd.Dataframe raises AttributeError)"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Labeled Series",
+        "prompt": "Create a Pandas Series with city labels.",
+        "code": "import pandas as pd\npop = pd.Series([12, 18, 9], index=[\"Pune\", \"Delhi\", \"Goa\"])\nprint(pop[\"Delhi\"])",
+        "expectedOutput": "18"
+      },
+      {
+        "level": "Intermediate",
+        "title": "Build Student DataFrame",
+        "prompt": "Construct a 3-row DataFrame and inspect shape.",
+        "code": "import pandas as pd\ndf = pd.DataFrame({\n    \"name\": [\"Avi\", \"Diya\", \"Om\"],\n    \"score\": [88, 94, 79]\n})\nprint(df.shape, list(df.columns))",
+        "expectedOutput": "(3, 2) ['name', 'score']"
+      },
+      {
+        "level": "Advanced",
+        "title": "Computed Column",
+        "prompt": "Add a bonus column derived from existing columns.",
+        "code": "import pandas as pd\ndf = pd.DataFrame({\"item\": [\"Pen\", \"Bag\"], \"price\": [20, 500]})\ndf[\"with_tax\"] = df[\"price\"] * 1.1\nprint(df)",
+        "expectedOutput": "  item  price  with_tax\n0  Pen     20      22.0\n1  Bag    500     550.0"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_31_q1",
+        "type": "output",
+        "question": "What does type(df[\"wpm\"]) represent?",
+        "codeSnippet": "import pandas as pd\ndf = pd.DataFrame({\"wpm\": [50, 60]})\nprint(df[\"wpm\"].sum())",
+        "options": ["A DataFrame", "A Pandas Series with sum 110", "A Python set", "Error"],
+        "correctIndex": 1,
+        "explanation": "Selecting a single column df['wpm'] yields a Pandas Series; sum() is 110."
+      },
+      {
+        "id": "py_31_q2",
+        "type": "find_error",
+        "question": "Why does pd.DataFrame({\"a\": [1, 2], \"b\": [3]}) fail?",
+        "codeSnippet": "import pandas as pd\ndf = pd.DataFrame({\"a\": [1, 2], \"b\": [3]})",
+        "options": [
+          "All column arrays in a DataFrame must have equal length",
+          "Column names must be integers",
+          "Dictionaries cannot hold lists",
+          "import pandas as pd is invalid"
+        ],
+        "correctIndex": 0,
+        "explanation": "Column 'a' has 2 items while 'b' has 1, raising a ValueError."
+      },
+      {
+        "id": "py_31_q3",
+        "type": "concept",
+        "question": "Which method prints quick summary statistics (count, mean, min, max) for numeric columns?",
+        "codeSnippet": "",
+        "options": ["df.summary()", "df.describe()", "df.stats()", "df.overview()"],
+        "correctIndex": 1,
+        "explanation": "df.describe() returns summary statistics across numeric columns."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_31_c1",
+        "type": "fill_blank",
+        "title": "Construct DataFrame",
+        "prompt": "Create a DataFrame from the dictionary.",
+        "starterCode": "import pandas as pd\ndf = pd.___({\"city\": [\"Kochi\", \"Jaipur\"], \"temp\": [31, 35]})\nprint(len(df))",
+        "solutionCode": "import pandas as pd\ndf = pd.DataFrame({\"city\": [\"Kochi\", \"Jaipur\"], \"temp\": [31, 35]})\nprint(len(df))",
+        "acceptedPatterns": ["pd.DataFrame("],
+        "hint": "Use exact camelCase: DataFrame.",
+        "expectedOutput": "2"
+      },
+      {
+        "id": "py_31_c2",
+        "type": "logic",
+        "title": "Select Column Total",
+        "prompt": "Compute the total of the 'sales' column in df.",
+        "starterCode": "import pandas as pd\ndf = pd.DataFrame({\"day\": [\"M\", \"T\"], \"sales\": [120, 180]})\ntotal = ",
+        "solutionCode": "import pandas as pd\ndf = pd.DataFrame({\"day\": [\"M\", \"T\"], \"sales\": [120, 180]})\ntotal = df[\"sales\"].sum()\nprint(total)",
+        "acceptedPatterns": ["df[\"sales\"].sum()", "df['sales'].sum()"],
+        "hint": "Select df[\"sales\"] and call .sum().",
+        "expectedOutput": "300"
+      }
+    ]
+  },
+  {
+    "id": "py_32_data_filtering_selection",
+    "order": 32,
+    "title": "Data filtering and selection",
+    "track": "data_science",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Select rows and columns accurately with .loc[] and .iloc[]",
+      "Filter DataFrame rows using single and compound conditions"
+    ],
+    "whatItMeans": ".loc[] selects by row/column labels, while .iloc[] selects by 0-based integer positions. Boolean filtering extracts subsets matching business rules.",
+    "whyUsed": "Analysts constantly slice top performers, specific date ranges, or high-value customers from large tables.",
+    "explanationEn": "Use df[[\"col1\", \"col2\"]] for multiple columns, df[df[\"wpm\"] > 60] for filtering rows, and & / | with parentheses for multiple criteria.",
+    "explanationHi": ".loc[] label ke hisab se aur .iloc[] index number se rows/columns chunta hai. df[condition] se rows filter ki jati hain.",
+    "syntaxRules": [
+      "df.loc[row_label, col_label] uses names/labels",
+      "df.iloc[row_pos, col_pos] uses integer positions",
+      "Combine masks using parentheses: df[(df[\"a\"] > 10) & (df[\"b\"] == \"Y\")]"
+    ],
+    "exampleCode": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"user\": [\"Mia\", \"Leo\", \"Sam\", \"Ria\"],\n    \"wpm\": [48, 72, 65, 81],\n    \"track\": [\"Py\", \"Py\", \"JS\", \"Py\"]\n})\ntop_py = df[(df[\"wpm\"] >= 65) & (df[\"track\"] == \"Py\")]\nprint(top_py[[\"user\", \"wpm\"]])",
+    "expectedOutput": "  user  wpm\n1  Leo   72\n3  Ria   81",
+    "lineByLine": [
+      "Line 3-7: Sample leaderboard table.",
+      "Line 8: Keeps rows where wpm >= 65 AND track is 'Py'.",
+      "Line 9: Displays only the user and wpm columns."
+    ],
+    "commonMistakes": [
+      "Forgetting parentheses around each condition with & or |",
+      "Passing a single bracket df[\"col1\", \"col2\"] instead of double brackets df[[\"col1\", \"col2\"]]"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Select Multiple Columns",
+        "prompt": "Slice two columns from a DataFrame.",
+        "code": "import pandas as pd\ndf = pd.DataFrame({\"a\": [1, 2], \"b\": [3, 4], \"c\": [5, 6]})\nprint(df[[\"a\", \"c\"]])",
+        "expectedOutput": "   a  c\n0  1  5\n1  2  6"
+      },
+      {
+        "level": "Intermediate",
+        "title": "Position vs Label",
+        "prompt": "Fetch row 0, column 'name' via loc and position 1 via iloc.",
+        "code": "import pandas as pd\ndf = pd.DataFrame({\"name\": [\"Ava\", \"Ben\"], \"xp\": [200, 350]})\nprint(df.loc[0, \"name\"], df.iloc[1, 1])",
+        "expectedOutput": "Ava 350"
+      },
+      {
+        "level": "Advanced",
+        "title": "Top Sorted Rows",
+        "prompt": "Filter rows and sort descending by salary.",
+        "code": "import pandas as pd\ndf = pd.DataFrame({\"dept\": [\"IT\", \"HR\", \"IT\"], \"pay\": [70, 55, 90]})\nit_sorted = df[df[\"dept\"] == \"IT\"].sort_values(\"pay\", ascending=False)\nprint(it_sorted)",
+        "expectedOutput": "  dept  pay\n2   IT   90\n0   IT   70"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_32_q1",
+        "type": "output",
+        "question": "What does df.iloc[1, 0] return?",
+        "codeSnippet": "import pandas as pd\ndf = pd.DataFrame({\"lang\": [\"Py\", \"JS\"], \"year\": [1991, 1995]})\nprint(df.iloc[1, 0])",
+        "options": ["Py", "JS", "1991", "1995"],
+        "correctIndex": 1,
+        "explanation": "Row index 1 is the second row, and column index 0 is 'lang', giving 'JS'."
+      },
+      {
+        "id": "py_32_q2",
+        "type": "find_error",
+        "question": "Why does df[\"a\", \"b\"] raise a KeyError?",
+        "codeSnippet": "subset = df[\"a\", \"b\"]",
+        "options": [
+          "Selecting multiple columns requires double brackets: df[[\"a\", \"b\"]]",
+          "Columns must be separated by semicolons",
+          "Pandas only allows selecting one column",
+          "Subset needs .loc"
+        ],
+        "correctIndex": 0,
+        "explanation": "You pass a Python list of column names inside the outer indexing brackets: df[[\"a\", \"b\"]]."
+      },
+      {
+        "id": "py_32_q3",
+        "type": "concept",
+        "question": "Which accessor uses 0-based integer row and column positions?",
+        "codeSnippet": "",
+        "options": [".loc[]", ".iloc[]", ".pos[]", ".find[]"],
+        "correctIndex": 1,
+        "explanation": ".iloc stands for integer-location based indexing."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_32_c1",
+        "type": "fill_blank",
+        "title": "Boolean Row Filter",
+        "prompt": "Filter rows where price is strictly under 100.",
+        "starterCode": "import pandas as pd\ndf = pd.DataFrame({\"item\": [\"Pen\", \"Chair\"], \"price\": [15, 250]})\ncheap = df[df[\"price\"] ___ 100]\nprint(cheap[\"item\"].tolist())",
+        "solutionCode": "import pandas as pd\ndf = pd.DataFrame({\"item\": [\"Pen\", \"Chair\"], \"price\": [15, 250]})\ncheap = df[df[\"price\"] < 100]\nprint(cheap[\"item\"].tolist())",
+        "acceptedPatterns": ["< 100"],
+        "hint": "Use the less-than operator <.",
+        "expectedOutput": "['Pen']"
+      },
+      {
+        "id": "py_32_c2",
+        "type": "logic",
+        "title": "Label Lookup with loc",
+        "prompt": "Use df.loc[0, \"city\"] to extract and print the city from row 0.",
+        "starterCode": "import pandas as pd\ndf = pd.DataFrame({\"city\": [\"Mumbai\", \"Surat\"]})\nfirst_city = ",
+        "solutionCode": "import pandas as pd\ndf = pd.DataFrame({\"city\": [\"Mumbai\", \"Surat\"]})\nfirst_city = df.loc[0, \"city\"]\nprint(first_city)",
+        "acceptedPatterns": ["df.loc[0, \"city\"]", "df.loc[0, 'city']"],
+        "hint": "Write df.loc[0, \"city\"].",
+        "expectedOutput": "Mumbai"
+      }
+    ]
+  },
+  {
+    "id": "py_33_data_cleaning_analysis",
+    "order": 33,
+    "title": "Data cleaning and basic analysis",
+    "track": "data_science",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Detect and handle missing values with isna(), fillna(), and dropna()",
+      "Remove duplicates and compute group summaries using groupby()"
+    ],
+    "whatItMeans": "Real datasets contain blanks (NaN), duplicate rows, and messy types. Cleaning fixes these issues before computing grouped insights.",
+    "whyUsed": "Clean data prevents skewed averages and broken charts. groupby() reveals trends per category such as sales by region or WPM by track.",
+    "explanationEn": "Check missing counts with df.isna().sum(), fill gaps via df.fillna(value), drop repeats with drop_duplicates(), and aggregate with df.groupby(col).mean().",
+    "explanationHi": "Asli data me empty values (NaN) aur duplicates hote hain. fillna()/dropna() se cleaning hoti hai aur groupby() se category-wise analysis.",
+    "syntaxRules": [
+      "df.dropna() removes rows containing missing values",
+      "df[\"col\"].fillna(val) replaces missing values safely",
+      "df.groupby(\"group\")[\"metric\"].mean() summarizes by category"
+    ],
+    "exampleCode": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"dept\": [\"AI\", \"AI\", \"Web\", \"Web\"],\n    \"score\": [90.0, None, 80.0, 84.0]\n})\ndf[\"score\"] = df[\"score\"].fillna(df[\"score\"].mean())\nprint(df.groupby(\"dept\")[\"score\"].mean())",
+    "expectedOutput": "dept\nAI     87.333333\nWeb    82.000000\nName: score, dtype: float64",
+    "lineByLine": [
+      "Line 3-6: Dataset with a missing None value in 'score'.",
+      "Line 7: Imputes the missing value using column mean (84.67 -> 84.6667; AI avg = (90+84.667)/2).",
+      "Line 8: Groups by department and calculates average score."
+    ],
+    "commonMistakes": [
+      "Forgetting to assign back or use inplace when calling fillna() or drop_duplicates()",
+      "Dropping entire rows with dropna() when only one non-critical column is blank"
+    ],
+    "exercises": [
+      {
+        "level": "Beginner",
+        "title": "Fill Missing Scores",
+        "prompt": "Replace None/NaN values with 0 using fillna(0).",
+        "code": "import pandas as pd\ns = pd.Series([10, None, 30])\nprint(s.fillna(0).tolist())",
+        "expectedOutput": "[10.0, 0.0, 30.0]"
+      },
+      {
+        "level": "Intermediate",
+        "title": "Deduplicate & Count",
+        "prompt": "Remove duplicate rows and print remaining count.",
+        "code": "import pandas as pd\ndf = pd.DataFrame({\"id\": [1, 1, 2], \"val\": [50, 50, 70]})\nclean = df.drop_duplicates()\nprint(len(clean))",
+        "expectedOutput": "2"
+      },
+      {
+        "level": "Advanced",
+        "title": "Grouped Revenue Summary",
+        "prompt": "Compute total revenue per product category.",
+        "code": "import pandas as pd\nsales = pd.DataFrame({\n    \"cat\": [\"Books\", \"Tech\", \"Books\"],\n    \"amt\": [15, 200, 25]\n})\nprint(sales.groupby(\"cat\")[\"amt\"].sum())",
+        "expectedOutput": "cat\nBooks     40\nTech     200"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "id": "py_33_q1",
+        "type": "output",
+        "question": "What does clean.sum() print?",
+        "codeSnippet": "import pandas as pd\ns = pd.Series([5, None, 15])\nclean = s.fillna(10)\nprint(int(clean.sum()))",
+        "options": ["20", "30", "15", "NaN"],
+        "correctIndex": 1,
+        "explanation": "None becomes 10, so 5 + 10 + 15 = 30."
+      },
+      {
+        "id": "py_33_q2",
+        "type": "find_error",
+        "question": "Why does df still contain missing values on line 3?",
+        "codeSnippet": "df = pd.DataFrame({\"x\": [1, None]})\ndf.fillna(0)\nprint(df[\"x\"].isna().sum())",
+        "options": [
+          "fillna() returns a new DataFrame unless assigned back: df = df.fillna(0)",
+          "0 cannot replace None",
+          "isna() ignores None",
+          "fillna only works on strings"
+        ],
+        "correctIndex": 0,
+        "explanation": "Without assigning back (or inplace=True), df remains unchanged."
+      },
+      {
+        "id": "py_33_q3",
+        "type": "concept",
+        "question": "Which Pandas method summarizes metrics per category (e.g., average score by track)?",
+        "codeSnippet": "",
+        "options": ["df.merge()", "df.groupby()", "df.pivot_row()", "df.concat()"],
+        "correctIndex": 1,
+        "explanation": "groupby() splits rows into category groups and applies an aggregation like mean() or sum()."
+      }
+    ],
+    "codingChallenges": [
+      {
+        "id": "py_33_c1",
+        "type": "fill_blank",
+        "title": "Remove Duplicate Rows",
+        "prompt": "Deduplicate the DataFrame using the proper Pandas method.",
+        "starterCode": "import pandas as pd\ndf = pd.DataFrame({\"u\": [\"a\", \"a\", \"b\"]})\nunique_df = df.___()\nprint(len(unique_df))",
+        "solutionCode": "import pandas as pd\ndf = pd.DataFrame({\"u\": [\"a\", \"a\", \"b\"]})\nunique_df = df.drop_duplicates()\nprint(len(unique_df))",
+        "acceptedPatterns": ["df.drop_duplicates()"],
+        "hint": "The method is drop_duplicates().",
+        "expectedOutput": "2"
+      },
+      {
+        "id": "py_33_c2",
+        "type": "logic",
+        "title": "Group Sum Analysis",
+        "prompt": "Group df by 'team' and sum the 'pts' column.",
+        "starterCode": "import pandas as pd\ndf = pd.DataFrame({\"team\": [\"Red\", \"Blue\", \"Red\"], \"pts\": [4, 7, 6]})\ntotals = ",
+        "solutionCode": "import pandas as pd\ndf = pd.DataFrame({\"team\": [\"Red\", \"Blue\", \"Red\"], \"pts\": [4, 7, 6]})\ntotals = df.groupby(\"team\")[\"pts\"].sum()\nprint(totals)",
+        "acceptedPatterns": ["df.groupby(", "[\"pts\"].sum()"],
+        "hint": "Write df.groupby(\"team\")[\"pts\"].sum().",
+        "expectedOutput": "Blue: 7, Red: 10"
+      }
+    ]
+  }
+]
